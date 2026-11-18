@@ -1,287 +1,293 @@
 # Architecture
 
-> **In one sentence:** a developer merges code → Jenkins builds an image → the image goes to **dev** automatically, to **staging** automatically through git, and to **prod** only after a person opens the gate in Liveflow.
+<p align="center"><img src="images/architecture-overview.svg" alt="Delivery path overview" width="100%"></p>
 
-**On this page**
-1. [The big picture](#1-the-big-picture)
-2. [Where everything runs](#2-where-everything-runs)
-3. [Automation flows](#3-automation-flows) – dev · staging · prod · rollback
-4. [Inside a cluster](#4-inside-a-cluster)
-5. [How traffic reaches the shop](#5-how-traffic-reaches-the-shop)
-6. [Monitoring flow](#6-monitoring-flow)
-7. [Secrets flow](#7-secrets-flow)
-8. [How a server is built](#8-how-a-server-is-built-automation)
-9. [Design decisions](#9-design-decisions)
+> [!TIP]
+> **The whole system in one sentence:** a developer merges code → Jenkins builds **one** image → it reaches **dev** and **staging** automatically, and **prod** only after a person opens the gate in Liveflow.
+
+### Colour code used in every diagram
+| | Meaning |
+|---|---|
+| 🟦 **Blue** | stores something (git repo, image registry) |
+| 🟩 **Green** | changes **automatically** |
+| 🟥 **Red** | changes **only when a human decides** |
+| ⬜ **White** | a tool that does work (Jenkins, ArgoCD…) |
+
+### Read this page like a map – zoom in level by level
+| Level | Question it answers | Section |
+|---|---|---|
+| 🛰️ 1 | What are the big pieces? | [System context](#level-1--system-context) |
+| 🏙️ 2 | Where does each piece run? | [Machines](#level-2--machines) |
+| 🚦 3 | What happens automatically when I merge? | [Automation flows](#level-3--automation-flows) |
+| 🏠 4 | What's inside a cluster? | [Inside a cluster](#level-4--inside-a-cluster) |
+| 🔍 5 | Traffic, monitoring, secrets, servers | [Cross-cutting](#level-5--cross-cutting-flows) |
 
 ---
 
-## 1. The big picture
+## Level 1 – System context
 
 ```mermaid
 flowchart LR
-    dev([👩‍💻 Developer]) -->|PR / merge| app[(retail-store<br/>repo)]
-    app -->|webhook| jenkins[⚙️ Jenkins]
-    jenkins -->|push image| harbor[(🐳 Harbor)]
-    jenkins -->|SSH + compose| devsrv[🖥️ dev-01<br/>Docker Compose]
-    jenkins -->|commit image tag| gitops[(retail-store-gitops<br/>repo)]
-    gitops -->|watched by| argo[🔄 ArgoCD]
-    argo -->|auto sync| stg[☸️ cluster-stg]
-    argo -.->|manual sync<br/>🔒 gate| prod[☸️ cluster-prod]
-    harbor -.->|pull| devsrv & stg & prod
-    lf[📊 Liveflow] -.->|reads| jenkins & argo & stg & prod
-    lf -->|opens gate| argo
-
-    classDef repo fill:#1f6feb,color:#fff,stroke:none
-    classDef env fill:#16a34a,color:#fff,stroke:none
-    classDef gate fill:#dc2626,color:#fff,stroke:none
-    class app,gitops,harbor repo
-    class devsrv,stg env
-    class prod gate
+    dev([👩‍💻 Developer]):::tool -->|merge| app[(retail-store)]:::store
+    app -->|webhook| J[⚙️ Jenkins]:::tool
+    J -->|image| H[(🐳 Harbor)]:::store
+    J -->|tag commit| G[(retail-store-gitops)]:::store
+    J -->|compose up| D[dev]:::auto
+    G --> A[🔄 ArgoCD]:::tool
+    A -->|auto| S[staging]:::auto
+    A -.->|🔒 gate| P[prod]:::human
+    L[📊 Liveflow]:::tool -.->|watches| J & A & S & P
+    classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
+    classDef auto fill:#16a34a,color:#fff,stroke:#12813b
+    classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
+    classDef tool fill:#fff,color:#0f172a,stroke:#94a3b8
+    classDef note fill:#fef3c7,color:#78350f,stroke:#f59e0b
 ```
 
-| Colour | Meaning |
-|---|---|
-| 🔵 blue | where things are **stored** (git repos, image registry) |
-| 🟢 green | environments that update **automatically** |
-| 🔴 red | prod – updates **only by a human** |
+> [!NOTE]
+> **Why two repos?** Jenkins commits image tags. If it committed into the app repo, every commit would start a new build → endless loop. The gitops repo is also the **history of every deploy**.
 
 ---
 
-## 2. Where everything runs
+## Level 2 – Machines
 
 ```mermaid
 flowchart TB
-    subgraph LAN["🏢 On-prem network"]
-        direction TB
-        subgraph CI["ci-01"]
-            J[Jenkins]
-            H[Harbor]
-        end
-        subgraph DEV["dev-01"]
-            C[Compose: 5 services + 5 DBs]
-            P1[Prometheus + cAdvisor]
-        end
-        subgraph STG["cluster-stg"]
-            S1[stg-cp-01<br/>control plane]
-            S2[stg-wk-01<br/>worker]
-        end
-        subgraph PROD["cluster-prod"]
-            R1[prod-cp-01<br/>control plane]
-            R2[prod-wk-01<br/>worker]
-        end
-        LF[liveflow-01<br/>Liveflow]
+    subgraph CI["🖥️ ci-01 · 4 vCPU · 8 GB"]
+        J[Jenkins]:::tool
+        H[(Harbor)]:::store
     end
-    GH[(☁️ GitHub)] <--> J
-    GH --> STG
+    subgraph DEV["🖥️ dev-01 · 4 vCPU · 8 GB"]
+        C[Compose: 5 apps + 5 DBs]:::auto
+        PM[Prometheus + cAdvisor]:::tool
+    end
+    subgraph STG["☸️ cluster-stg"]
+        S1[stg-cp-01 · control plane]:::tool
+        S2[stg-wk-01 · worker]:::auto
+    end
+    subgraph PROD["☸️ cluster-prod"]
+        R1[prod-cp-01 · control plane]:::tool
+        R2[prod-wk-01 · worker]:::human
+    end
+    J --> C
+    J -.-> STG & PROD
+    classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
+    classDef auto fill:#16a34a,color:#fff,stroke:#12813b
+    classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
+    classDef tool fill:#fff,color:#0f172a,stroke:#94a3b8
+    classDef note fill:#fef3c7,color:#78350f,stroke:#f59e0b
 ```
-
-Specs, IPs and ports → [[Infrastructure]].
+Full specs, IPs, ports → [[Infrastructure]].
 
 ---
 
-## 3. Automation flows
+## Level 3 – Automation flows
 
-### 3.1 Merge to `dev` → dev server (fully automatic, ~10 min)
+### ⏱️ Life of one commit
+```mermaid
+timeline
+    title From merge to production
+    Merge to dev : Jenkins builds & scans (≈5 min) : deployed on dev-01 (≈2 min) : smoke test
+    Merge to staging : image pushed : tag committed to gitops : ArgoCD syncs (≤3 min)
+    Release : Jenkins prod job (VERSION) : ArgoCD shows OutOfSync : 🔒 waits for a human
+    Gate opened : rolling update : metrics checked in Liveflow
+```
 
+### 🟩 dev – fully automatic
 ```mermaid
 sequenceDiagram
     autonumber
     actor Dev as Developer
-    participant GH as GitHub (retail-store)
     participant J as Jenkins
     participant T as Trivy
     participant H as Harbor
     participant D as dev-01
-
-    Dev->>GH: merge PR into dev
-    GH->>J: webhook
-    J->>J: docker build ×5 (tag = git sha)
-    J->>T: scan images
-    alt CRITICAL vulnerability
-        T-->>J: fail ❌
-        J-->>Dev: build red, nothing deployed
-    else clean
-        T-->>J: ok ✅
-        J->>H: push images
-        J->>D: SSH: docker compose pull && up -d
-        J->>D: curl health URLs
-        D-->>J: 200 OK
-        J-->>Dev: build green 🎉
+    Dev->>J: merge into dev (webhook)
+    J->>J: build 5 images · tag = git sha
+    J->>T: scan
+    alt ❌ CRITICAL found
+        T-->>Dev: build fails – nothing deployed
+    else ✅ clean
+        J->>H: push
+        J->>D: docker compose pull && up -d
+        J->>D: curl every /health
+        D-->>Dev: 🎉 live on dev
     end
 ```
 
-### 3.2 Merge to `staging` → cluster-stg (automatic through git)
-
+### 🟩 staging – automatic through git
 ```mermaid
 sequenceDiagram
     autonumber
     actor Dev as Developer
     participant J as Jenkins
-    participant H as Harbor
-    participant G as GitHub (gitops)
+    participant G as gitops repo
     participant A as ArgoCD
     participant K as cluster-stg
-
     Dev->>J: merge dev → staging
-    J->>H: build + scan + push images
-    J->>G: commit "stg: ui → a1b2c3d"<br/>(values-stg.yaml)
-    A->>G: polls / webhook – sees new commit
-    A->>K: auto sync (rolling update)
+    J->>G: commit "stg: ui → a1b2c3d"
+    A->>G: notices new commit
+    A->>K: sync · rolling update
     K-->>A: Healthy ✅
-    Note over A,K: If someone edits the cluster by hand,<br/>ArgoCD (self-heal) puts git's version back
+    Note over A,K: someone edits the cluster by hand?<br/>ArgoCD self-heal restores git's version
 ```
 
-**Why Jenkins writes to git instead of `kubectl apply`:** git becomes the history of every deploy. Rollback = revert a commit.
-
-### 3.3 Release to prod (a human decides)
-
+### 🟥 prod – a human opens the gate
 ```mermaid
 sequenceDiagram
     autonumber
     actor Op as Operator
-    participant J as Jenkins (prod job)
-    participant G as GitHub (gitops)
+    participant J as Jenkins prod job
+    participant G as gitops repo
     participant A as ArgoCD
     participant L as Liveflow
     participant K as cluster-prod
-
-    Op->>J: Build with ACTION=release, VERSION=a1b2c3d
-    J->>J: check image exists in Harbor
+    Op->>J: ACTION=release VERSION=a1b2c3d
+    J->>J: image exists in Harbor?
     J->>G: commit "prod: release a1b2c3d"
-    A->>G: sees commit
-    A-->>L: retail-store-prod is OutOfSync
-    L-->>Op: 🔒 Gate: "a0f9e8d → a1b2c3d"
-    Op->>L: types "prod" + Sync
+    A-->>L: OutOfSync
+    L-->>Op: 🔒 a0f9e8d → a1b2c3d
+    Op->>L: type "prod" + Sync
     L->>A: sync
-    A->>K: rolling update (no downtime)
-    K-->>L: pods ready, metrics OK ✅
+    A->>K: rolling update · zero downtime
 ```
 
-### 3.4 Rollback
+> [!IMPORTANT]
+> **The same image moves through all three environments.** We never rebuild for prod – what was tested is exactly what ships.
 
+### 🔥 When something goes wrong
 ```mermaid
-flowchart LR
-    bad([😱 Errors after release]) --> choose{How?}
-    choose -->|fastest| lf[Liveflow → Releases → Roll back]
-    choose -->|via Jenkins| jr[prod job<br/>ACTION=rollback]
-    jr --> commit[commit previous tag<br/>to values-prod.yaml]
-    commit --> gate[🔒 Liveflow gate → Sync]
-    lf --> gate
-    gate --> ok([✅ previous version live])
+flowchart TD
+    E{What failed?}:::note
+    E -->|build / scan| B[Jenkins red ❌<br/>nothing deployed]:::tool
+    E -->|smoke test on dev| SM[build red · fix & re-merge]:::tool
+    E -->|pods unhealthy on stg| SH[ArgoCD Degraded<br/>old pods keep serving]:::auto
+    E -->|errors after prod release| RB[Roll back]:::human
+    RB --> R1[Liveflow → Releases → Roll back]:::tool
+    RB --> R2[Jenkins ACTION=rollback]:::tool
+    R1 & R2 --> GT[🔒 gate → Sync]:::human --> OK([✅ previous version live])
+    classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
+    classDef auto fill:#16a34a,color:#fff,stroke:#12813b
+    classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
+    classDef tool fill:#fff,color:#0f172a,stroke:#94a3b8
+    classDef note fill:#fef3c7,color:#78350f,stroke:#f59e0b
 ```
-
-### 3.5 The same image travels everywhere
-
-```mermaid
-flowchart LR
-    b[🔨 built once<br/>tag a1b2c3d] --> d[dev] --> s[staging] --> p[prod]
-    style b fill:#f59e0b,color:#000
-```
-We **never rebuild for prod** – what was tested is exactly what ships.
 
 ---
 
-## 4. Inside a cluster
+## Level 4 – Inside a cluster
 
 ```mermaid
 flowchart TB
-    ing[ingress-nginx<br/>shop.&lt;env&gt;.&lt;domain&gt;] --> ui
+    ing[ingress-nginx]:::tool --> ui
     subgraph ns["namespace: retail-store"]
-        ui[ui<br/>Java]
-        ui --> catalog[catalog<br/>Go] & cart[cart<br/>Java] & orders[orders<br/>Java] & checkout[checkout<br/>NestJS]
+        ui[ui · Java]:::auto
+        ui --> catalog[catalog · Go]:::auto & cart[cart · Java]:::auto & orders[orders · Java]:::auto & checkout[checkout · NestJS]:::auto
         checkout --> orders
-        catalog --> mysql[(MySQL)]
-        cart --> ddb[(DynamoDB Local)]
-        orders --> pg[(Postgres)]
-        orders --> mq[[RabbitMQ]]
-        checkout --> redis[(Redis)]
+        catalog --> mysql[(MySQL)]:::store
+        cart --> ddb[(DynamoDB Local)]:::store
+        orders --> pg[(Postgres)]:::store
+        orders --> mq[[RabbitMQ]]:::store
+        checkout --> redis[(Redis)]:::store
     end
-    mysql & ddb & pg & mq & redis -.-> lh[(💾 Longhorn volumes)]
+    mysql & ddb & pg & mq & redis -.-> lh[(💾 Longhorn)]:::store
+    classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
+    classDef auto fill:#16a34a,color:#fff,stroke:#12813b
+    classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
+    classDef tool fill:#fff,color:#0f172a,stroke:#94a3b8
+    classDef note fill:#fef3c7,color:#78350f,stroke:#f59e0b
 ```
 
-Every app pod has: health probes · CPU/memory limits · non-root user · HPA (CPU 70%).
+<details>
+<summary><b>What every app pod must have</b> (click)</summary>
 
----
-
-## 5. How traffic reaches the shop
-
-```mermaid
-flowchart LR
-    user([🧑 Browser]) -->|https://shop.stg.domain| dns[DNS]
-    dns -->|LAN IP| mlb[MetalLB<br/>gives the IP]
-    mlb --> ing[ingress-nginx<br/>picks service by hostname]
-    cm[cert-manager] -.->|TLS certificate| ing
-    ing --> svc[Service: ui] --> pods[ui pods]
-```
-
-| Component | Job in one line |
+| Rule | Why |
 |---|---|
-| MetalLB | "There's no cloud load balancer – I'll hand out real LAN IPs." |
-| ingress-nginx | "One IP, I route by hostname: shop, grafana, argocd…" |
-| cert-manager | "I create and renew HTTPS certificates automatically." |
+| readiness + liveness probe | no traffic before ready; restart if stuck |
+| CPU / memory requests + limits | scheduler places it correctly; one pod can't starve others |
+| `runAsNonRoot` | a compromised container isn't root |
+| HPA at 70% CPU | more pods under load |
+| label `app.kubernetes.io/name` | Prometheus and Liveflow find it |
+| prod: PodDisruptionBudget | node maintenance never takes all pods down |
+</details>
 
 ---
 
-## 6. Monitoring flow
+## Level 5 – Cross-cutting flows
 
+### 🌐 How a browser reaches the shop
 ```mermaid
 flowchart LR
-    subgraph apps[Services]
-        a1[ui / cart / orders<br/>/actuator/prometheus]
-        a2[catalog / checkout<br/>/metrics]
-    end
-    sm[ServiceMonitor] -.tells.-> prom
-    a1 & a2 -->|scrape every 30s| prom[(Prometheus)]
-    pods[pod logs] --> pt[Promtail] --> loki[(Loki)]
-    prom --> graf[📈 Grafana]
-    loki --> graf
-    prom --> am[Alertmanager] -->|🔔| chat[Email / Chat]
-    prom & loki --> lf[📊 Liveflow]
+    U([🧑 Browser]):::tool --> DNS[DNS<br/>shop.stg.domain]:::tool --> M[MetalLB<br/>real LAN IP]:::tool --> I[ingress-nginx<br/>route by hostname]:::tool --> UI[ui pods]:::auto
+    CM[cert-manager]:::tool -.->|HTTPS cert| I
+    classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
+    classDef auto fill:#16a34a,color:#fff,stroke:#12813b
+    classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
+    classDef tool fill:#fff,color:#0f172a,stroke:#94a3b8
+    classDef note fill:#fef3c7,color:#78350f,stroke:#f59e0b
+```
+
+### 📈 Monitoring
+```mermaid
+flowchart LR
+    APP[5 services<br/>/metrics]:::auto -->|scrape 30s| PR[(Prometheus)]:::store
+    LOG[pod logs]:::auto --> PT[Promtail]:::tool --> LO[(Loki)]:::store
+    PR & LO --> GR[Grafana]:::tool
+    PR --> AM[Alertmanager]:::tool -->|🔔| CH[chat / email]:::human
+    PR & LO --> LF[Liveflow]:::tool
+    classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
+    classDef auto fill:#16a34a,color:#fff,stroke:#12813b
+    classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
+    classDef tool fill:#fff,color:#0f172a,stroke:#94a3b8
+    classDef note fill:#fef3c7,color:#78350f,stroke:#f59e0b
+```
+
+### 🔑 Secrets
+```mermaid
+flowchart LR
+    PW[plain password<br/>laptop only]:::human --> KS[kubeseal]:::tool --> SS[SealedSecret<br/>safe in public git]:::auto --> AR[ArgoCD]:::tool --> CT[controller decrypts]:::tool --> SEC[K8s Secret → pod]:::store
+    classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
+    classDef auto fill:#16a34a,color:#fff,stroke:#12813b
+    classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
+    classDef tool fill:#fff,color:#0f172a,stroke:#94a3b8
+    classDef note fill:#fef3c7,color:#78350f,stroke:#f59e0b
+```
+
+> [!WARNING]
+> The Sealed Secrets **private key** is the only way to decrypt. It is backed up **outside git**. Lose it and every secret must be recreated.
+
+### 🛠️ How a server is built
+```mermaid
+flowchart LR
+    VM[new Ubuntu VM]:::tool --> INV[inventory/hosts.ini]:::store --> CO[common.yml<br/>users · SSH · firewall · Docker]:::auto
+    CO --> R{role}:::note
+    R -->|ci-01| A1[harbor.yml + jenkins.yml]:::auto
+    R -->|dev-01| A2[dev-server.yml]:::auto
+    R -->|k8s| A3[k8s-cluster.yml → platform]:::auto
+    A1 & A2 & A3 --> OK([✅ identical every time])
+    classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
+    classDef auto fill:#16a34a,color:#fff,stroke:#12813b
+    classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
+    classDef tool fill:#fff,color:#0f172a,stroke:#94a3b8
+    classDef note fill:#fef3c7,color:#78350f,stroke:#f59e0b
 ```
 
 ---
 
-## 7. Secrets flow
+## Design decisions
 
-```mermaid
-flowchart LR
-    pw[🔑 plain password<br/>on your laptop] --> ks[kubeseal<br/>encrypt with cluster's public key]
-    ks --> ss[SealedSecret YAML<br/>safe to commit ✅]
-    ss --> git[(public git)]
-    git --> argo[ArgoCD] --> ctrl[Sealed Secrets controller<br/>decrypts with private key]
-    ctrl --> sec[Kubernetes Secret] --> pod[pod env vars]
-    style pw fill:#dc2626,color:#fff
-    style ss fill:#16a34a,color:#fff
-```
-Only the cluster can decrypt. The private key is backed up **outside git**. Details → [[Secrets]].
+<details open>
+<summary><b>Why it is built this way</b></summary>
 
----
+| Decision | Why | Alternative we rejected |
+|---|---|---|
+| 100% on-prem | project requirement | AWS (DynamoDB, ECR) |
+| Compose for dev | fast, one VM | a third K8s cluster |
+| Kubernetes for stg + prod | staging = prod | VMs with systemd |
+| GitOps / ArgoCD | git = truth, drift auto-fixed, revertable | `kubectl apply` from Jenkins |
+| Two repos | no tag-commit loops | one mono-repo |
+| Manual prod sync | human approves | auto-deploy to prod |
+| Build once | tested = shipped | rebuild per env |
+</details>
 
-## 8. How a server is built (automation)
-
-```mermaid
-flowchart LR
-    vm[🆕 VM with Ubuntu] --> inv[add to<br/>inventory/hosts.ini]
-    inv --> common[ansible: common.yml<br/>users · SSH · firewall · Docker]
-    common --> role{role?}
-    role -->|ci-01| r1[harbor.yml + jenkins.yml]
-    role -->|dev-01| r2[dev-server.yml]
-    role -->|k8s nodes| r3[k8s-cluster.yml]
-    r3 --> plat[platform via ArgoCD<br/>MetalLB · ingress · cert-manager · Longhorn · Sealed Secrets]
-    r1 & r2 & plat --> ready([✅ ready, identical every time])
-```
-Rule: **nobody installs things by hand on a server.** If you had to, put it in Ansible.
-
----
-
-## 9. Design decisions
-
-| Decision | Why |
-|---|---|
-| 100% on-prem | Project requirement → DynamoDB Local instead of AWS DynamoDB, Harbor instead of ECR. |
-| Dev on Compose, stg/prod on Kubernetes | Dev is fast and cheap; staging must look exactly like prod. |
-| GitOps (ArgoCD) | Git is the single truth, drift is fixed automatically, every deploy can be reverted. |
-| Two repos | Jenkins tag commits in the same repo would trigger endless builds. |
-| Manual prod sync | A person approves what customers will see. |
-| Same image everywhere | What you tested is what you ship. |
-| Liveflow | One screen for the whole path + the prod gate. |
+**Related pages:** [[Tools]] · [[Infrastructure]] · [[CI-CD Pipelines|CI-CD-Pipelines]] · [[GitOps]] · [[Secrets]] · [[Monitoring]]

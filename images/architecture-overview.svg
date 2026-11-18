@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="1200" height="560" rx="18" fill="#f8fafc"/>
+  <text x="40" y="48" font-size="24" font-weight="700" fill="#0f172a">Retail Store – delivery path</text>
+  <text x="40" y="74" font-size="14" fill="#475569">One image, built once, promoted dev → staging → prod. Prod moves only when a person opens the gate.</text>
+
+  <!-- stage headers -->
+  <g font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="1.5">
+    <text x="60" y="118">1 · CODE</text><text x="250" y="118">2 · BUILD</text><text x="450" y="118">3 · STORE</text>
+    <text x="660" y="118">4 · DEPLOY</text><text x="880" y="118">5 · RUN</text>
+  </g>
+  <line x1="40" y1="128" x2="1160" y2="128" stroke="#e2e8f0"/>
+
+  <!-- boxes -->
+  <g filter="url(#s)">
+    <rect x="40" y="200" width="160" height="90" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="240" y="200" width="170" height="90" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="450" y="150" width="170" height="80" rx="12" fill="#1f6feb"/>
+    <rect x="450" y="270" width="170" height="80" rx="12" fill="#1f6feb"/>
+    <rect x="660" y="270" width="170" height="80" rx="12" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="880" y="150" width="270" height="70" rx="12" fill="#16a34a"/>
+    <rect x="880" y="250" width="270" height="70" rx="12" fill="#16a34a"/>
+    <rect x="880" y="350" width="270" height="70" rx="12" fill="#dc2626"/>
+  </g>
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <text x="120" y="238" fill="#0f172a">GitHub</text>
+    <text x="325" y="238" fill="#0f172a">Jenkins</text>
+    <text x="535" y="185" fill="#fff">Harbor</text>
+    <text x="535" y="305" fill="#fff">gitops repo</text>
+    <text x="745" y="305" fill="#0f172a">ArgoCD</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#475569">
+    <text x="120" y="258">retail-store repo</text><text x="120" y="274">dev · staging · main</text>
+    <text x="325" y="258">build · scan · push</text><text x="325" y="274">deploy dev · bump tags</text>
+    <text x="745" y="325">watches git, syncs clusters</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#dbeafe">
+    <text x="535" y="205">images, tag = git sha</text>
+    <text x="535" y="325">values-stg / values-prod</text>
+  </g>
+  <g font-size="16" font-weight="700" fill="#fff">
+    <text x="900" y="180">dev</text><text x="900" y="280">staging</text><text x="900" y="380">prod</text>
+  </g>
+  <g font-size="12" fill="#f0fdf4">
+    <text x="900" y="202">dev-01 · Docker Compose · auto</text>
+    <text x="900" y="302">cluster-stg · Kubernetes · auto-sync</text>
+  </g>
+  <text x="900" y="402" font-size="12" fill="#fee2e2">cluster-prod · Kubernetes · manual sync</text>
+  <text x="1130" y="390" font-size="22" text-anchor="end">🔒</text>
+
+  <!-- arrows -->
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M200 245 H236"/>
+    <path d="M410 230 C430 200 430 190 446 190"/>
+    <path d="M410 260 C430 290 430 310 446 310"/>
+    <path d="M620 310 H656"/>
+    <path d="M830 300 C850 290 860 285 876 285"/>
+    <path d="M325 200 C325 150 700 150 876 182"/>
+  </g>
+  <path d="M830 320 C855 340 860 380 876 385" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#r)"/>
+  <text x="300" y="150" font-size="11" fill="#64748b">SSH + compose up</text>
+  <text x="820" y="372" font-size="11" fill="#dc2626">gate</text>
+
+  <!-- liveflow bar -->
+  <rect x="40" y="460" width="1110" height="64" rx="12" fill="#0f172a"/>
+  <text x="64" y="492" font-size="16" font-weight="700" fill="#fff">Liveflow</text>
+  <text x="64" y="512" font-size="12" fill="#94a3b8">reads Jenkins · ArgoCD · Kubernetes · Prometheus · Loki — and opens the prod gate</text>
+  <g font-size="12" fill="#cbd5e1">
+    <rect x="720" y="478" width="12" height="12" rx="3" fill="#1f6feb"/><text x="740" y="489">stored</text>
+    <rect x="810" y="478" width="12" height="12" rx="3" fill="#16a34a"/><text x="830" y="489">automatic</text>
+    <rect x="920" y="478" width="12" height="12" rx="3" fill="#dc2626"/><text x="940" y="489">human decides</text>
+  </g>
+</svg>

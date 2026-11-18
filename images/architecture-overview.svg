@@ -13,7 +13,7 @@
     <text x="60" y="118">1 · CODE</text><text x="250" y="118">2 · BUILD</text><text x="450" y="118">3 · STORE</text>
     <text x="660" y="118">4 · DEPLOY</text><text x="880" y="118">5 · RUN</text>
   </g>
-  <line x1="40" y1="128" x2="1160" y2="128" stroke="#e2e8f0"/>
+  <line x1="40" y1="124" x2="1160" y2="124" stroke="#e2e8f0"/>
 
   <!-- boxes -->
   <g filter="url(#s)">
@@ -50,7 +50,7 @@
     <text x="900" y="302">cluster-stg · Kubernetes · auto-sync</text>
   </g>
   <text x="900" y="402" font-size="12" fill="#fee2e2">cluster-prod · Kubernetes · manual sync</text>
-  <text x="1130" y="390" font-size="22" text-anchor="end">🔒</text>
+  <g transform="translate(1112,364)" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 11 V7 a6 6 0 0 1 12 0 V11"/><rect x="2" y="11" width="18" height="14" rx="3" fill="#fff"/></g>
 
   <!-- arrows -->
   <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#a)">
@@ -59,10 +59,10 @@
     <path d="M410 260 C430 290 430 310 446 310"/>
     <path d="M620 310 H656"/>
     <path d="M830 300 C850 290 860 285 876 285"/>
-    <path d="M325 200 C325 150 700 150 876 182"/>
+    <path d="M325 200 V140 H850 C865 140 870 170 876 178"/>
   </g>
   <path d="M830 320 C855 340 860 380 876 385" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#r)"/>
-  <text x="300" y="150" font-size="11" fill="#64748b">SSH + compose up</text>
+  <text x="640" y="134" font-size="11" fill="#64748b" text-anchor="middle">SSH + docker compose up</text>
   <text x="820" y="372" font-size="11" fill="#dc2626">gate</text>
 
   <!-- liveflow bar -->

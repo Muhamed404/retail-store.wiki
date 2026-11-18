@@ -1,6 +1,9 @@
 # Architecture
 
-<p align="center"><img src="images/architecture-overview.svg" alt="Delivery path overview" width="100%"></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/architecture-overview-dark.svg">
+  <img src="images/architecture-overview.svg" alt="Delivery path overview" width="100%">
+</picture>
 
 > [!TIP]
 > **The whole system in one sentence:** a developer merges code → Jenkins builds **one** image → it reaches **dev** and **staging** automatically, and **prod** only after a person opens the gate in Liveflow.
@@ -30,13 +33,13 @@
 flowchart LR
     dev([👩‍💻 Developer]):::tool -->|merge| app[(retail-store)]:::store
     app -->|webhook| J[⚙️ Jenkins]:::tool
-    J -->|image| H[(🐳 Harbor)]:::store
-    J -->|tag commit| G[(retail-store-gitops)]:::store
     J -->|compose up| D[dev]:::auto
+    J -->|push image| H[(🐳 Harbor)]:::store
+    J -->|commit tag| G[(retail-store-gitops)]:::store
     G --> A[🔄 ArgoCD]:::tool
-    A -->|auto| S[staging]:::auto
-    A -.->|🔒 gate| P[prod]:::human
-    L[📊 Liveflow]:::tool -.->|watches| J & A & S & P
+    A -->|auto-sync| S[staging]:::auto
+    A -.->|🔒 manual| P[prod]:::human
+    L[📊 Liveflow<br/>watches everything]:::note -->|opens gate| A
     classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
     classDef auto fill:#16a34a,color:#fff,stroke:#12813b
     classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
@@ -52,25 +55,30 @@ flowchart LR
 ## Level 2 – Machines
 
 ```mermaid
-flowchart TB
-    subgraph CI["🖥️ ci-01 · 4 vCPU · 8 GB"]
+flowchart LR
+    subgraph CI["🖥️ ci-01"]
+        direction TB
         J[Jenkins]:::tool
         H[(Harbor)]:::store
     end
-    subgraph DEV["🖥️ dev-01 · 4 vCPU · 8 GB"]
-        C[Compose: 5 apps + 5 DBs]:::auto
-        PM[Prometheus + cAdvisor]:::tool
+    subgraph DEV["🖥️ dev-01"]
+        direction TB
+        C[Compose<br/>5 apps + 5 DBs]:::auto
+        PM[Prometheus<br/>+ cAdvisor]:::tool
     end
     subgraph STG["☸️ cluster-stg"]
-        S1[stg-cp-01 · control plane]:::tool
-        S2[stg-wk-01 · worker]:::auto
+        direction TB
+        S1[stg-cp-01<br/>control plane]:::tool
+        S2[stg-wk-01<br/>worker]:::auto
     end
     subgraph PROD["☸️ cluster-prod"]
-        R1[prod-cp-01 · control plane]:::tool
-        R2[prod-wk-01 · worker]:::human
+        direction TB
+        R1[prod-cp-01<br/>control plane]:::tool
+        R2[prod-wk-01<br/>worker]:::human
     end
-    J --> C
-    J -.-> STG & PROD
+    CI -->|SSH deploy| DEV
+    CI -->|images| STG
+    CI -->|images| PROD
     classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
     classDef auto fill:#16a34a,color:#fff,stroke:#12813b
     classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
@@ -85,12 +93,29 @@ Full specs, IPs, ports → [[Infrastructure]].
 
 ### ⏱️ Life of one commit
 ```mermaid
-timeline
-    title From merge to production
-    Merge to dev : Jenkins builds & scans (≈5 min) : deployed on dev-01 (≈2 min) : smoke test
-    Merge to staging : image pushed : tag committed to gitops : ArgoCD syncs (≤3 min)
-    Release : Jenkins prod job (VERSION) : ArgoCD shows OutOfSync : 🔒 waits for a human
-    Gate opened : rolling update : metrics checked in Liveflow
+flowchart LR
+    subgraph A1["① dev ~7m"]
+        direction TB
+        a1[build + scan]:::tool --> a2[deploy dev-01]:::auto --> a3[smoke test]:::auto
+    end
+    subgraph A2["② staging ~5m"]
+        direction TB
+        b1[push image]:::store --> b2[commit tag]:::store --> b3[ArgoCD sync]:::auto
+    end
+    subgraph A3["③ release"]
+        direction TB
+        c1[prod job VERSION]:::tool --> c2[OutOfSync]:::note --> c3[🔒 human]:::human
+    end
+    subgraph A4["④ gate ~3m"]
+        direction TB
+        d1[rolling update]:::human --> d2[check in Liveflow]:::tool
+    end
+    A1 --> A2 --> A3 --> A4
+    classDef store fill:#1f6feb,color:#fff,stroke:#1a56c4
+    classDef auto fill:#16a34a,color:#fff,stroke:#12813b
+    classDef human fill:#dc2626,color:#fff,stroke:#b91c1c
+    classDef tool fill:#fff,color:#0f172a,stroke:#94a3b8
+    classDef note fill:#fef3c7,color:#78350f,stroke:#f59e0b
 ```
 
 ### 🟩 dev – fully automatic
@@ -137,19 +162,16 @@ sequenceDiagram
 sequenceDiagram
     autonumber
     actor Op as Operator
-    participant J as Jenkins prod job
-    participant G as gitops repo
-    participant A as ArgoCD
-    participant L as Liveflow
-    participant K as cluster-prod
-    Op->>J: ACTION=release VERSION=a1b2c3d
-    J->>J: image exists in Harbor?
+    participant J as Jenkins
+    participant G as gitops
+    participant L as Liveflow + ArgoCD
+    participant K as prod
+    Op->>J: release VERSION=a1b2c3d
     J->>G: commit "prod: release a1b2c3d"
-    A-->>L: OutOfSync
-    L-->>Op: 🔒 a0f9e8d → a1b2c3d
+    G-->>L: OutOfSync → 🔒 gate a0f9e8d → a1b2c3d
     Op->>L: type "prod" + Sync
-    L->>A: sync
-    A->>K: rolling update · zero downtime
+    L->>K: rolling update · zero downtime
+    K-->>Op: ✅ healthy
 ```
 
 > [!IMPORTANT]

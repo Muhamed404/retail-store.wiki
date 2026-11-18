@@ -1,4 +1,13 @@
-# Workflow – from idea to prod
+<sub>ACT 3 · SHIP A CHANGE &nbsp;·&nbsp; CHAPTER 6 OF 13 &nbsp; ●●●●●●○○○○○○○</sub>
+
+# 6. Git workflow
+
+> **In this chapter you will learn** how to take a task, branch, open a PR and promote it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/git-flow-dark.svg">
+  <img src="images/git-flow.svg" alt="Branches" width="100%">
+</picture>
 
 ## 1. Pick a task
 - Board: GitHub issues / Project. Take an issue assigned to you, move it to **In progress**.
@@ -41,3 +50,15 @@ Issue closes when the PR merges. Check all "Done when" boxes first.
 - **Sun/Mon:** 30 min planning – pick the week's issues.
 - **Daily:** 10 min async update in chat: done / doing / blocked.
 - **Thu:** demo what got merged, update the wiki.
+
+
+> [!TIP]
+> **Remember from this chapter**
+> - Every change = issue + branch + PR.
+> - PRs move code dev → staging → main.
+> - Automation does everything after the merge.
+
+---
+
+| [[← 5. Environments|05-Environments]] | [[Home]] | [[7. Build (CI) →|07-Build-CI]] |
+|:---|:---:|---:|

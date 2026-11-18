@@ -1,4 +1,13 @@
-# Runbook
+<sub>ACT 4 · RUN IT &nbsp;·&nbsp; CHAPTER 12 OF 13 &nbsp; ●●●●●●●●●●●●○</sub>
+
+# 12. When things break
+
+> **In this chapter you will learn** how to find where something failed and how to fix or roll back.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/when-things-break-dark.svg">
+  <img src="images/when-things-break.svg" alt="Failures" width="100%">
+</picture>
 
 > Each section must be tested by someone who didn't write it (issue #40). Fill in the details as we build.
 
@@ -22,7 +31,7 @@ _TODO (issue #35): steps for MySQL / Postgres restore from backup._
 
 ## Rotate a secret
 1. Change password in the target system.
-2. Re-create SealedSecret for each cluster (see [[Secrets]]), PR, merge.
+2. Re-create SealedSecret for each cluster (see [[Secrets|10-Secrets]]), PR, merge.
 3. `kubectl -n retail-store rollout restart deploy/<svc>`.
 
 ## Add a new service
@@ -34,3 +43,15 @@ Dockerfile → compose entry → Jenkinsfiles service list → Helm chart → va
 ## Incident log
 | Date | What | Cause | Fix |
 |---|---|---|---|
+
+
+> [!TIP]
+> **Remember from this chapter**
+> - A failed build never deploys anything.
+> - Staging keeps old pods serving if new ones fail.
+> - Prod rollback is one click + the gate.
+
+---
+
+| [[← 11. Monitoring|11-Monitoring]] | [[Home]] | [[13. Your first task →|13-Your-First-Task]] |
+|:---|:---:|---:|

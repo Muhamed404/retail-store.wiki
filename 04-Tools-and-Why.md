@@ -1,4 +1,8 @@
-# Tools – what, why, where
+<sub>ACT 2 · TOOLBOX &nbsp;·&nbsp; CHAPTER 4 OF 13 &nbsp; ●●●●○○○○○○○○○</sub>
+
+# 4. Tools and why
+
+> **In this chapter you will learn** every tool we use, why we chose it, and where its config lives.
 
 | Tool | What it does | Why we chose it | Runs on | Config lives in |
 |---|---|---|---|---|
@@ -34,3 +38,15 @@
 | Vault | Great but heavy for 3 people; Sealed Secrets is enough now. |
 | Ceph / Rook | Too heavy for a small cluster; Longhorn is simpler. |
 | ELK | Heavy on RAM; Loki is enough for us. |
+
+
+> [!TIP]
+> **Remember from this chapter**
+> - Each tool has one clear job.
+> - Config for every tool lives in git.
+> - We chose simple, on-prem friendly tools over heavy ones.
+
+---
+
+| [[← 3. The machines|03-The-Machines]] | [[Home]] | [[5. Environments →|05-Environments]] |
+|:---|:---:|---:|

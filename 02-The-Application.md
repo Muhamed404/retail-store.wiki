@@ -1,4 +1,13 @@
-# Services (the app)
+<sub>ACT 1 · UNDERSTAND &nbsp;·&nbsp; CHAPTER 2 OF 13 &nbsp; ●●○○○○○○○○○○○</sub>
+
+# 2. The application
+
+> **In this chapter you will learn** the 5 services, what each one talks to, and where their health and metrics live.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/application-dark.svg">
+  <img src="images/application.svg" alt="Services" width="100%">
+</picture>
 
 | Service | Language | Port | Health | Metrics | Depends on |
 |---|---|---|---|---|---|
@@ -22,3 +31,15 @@
 ⚠️ The upstream README lists orders' provider as `RETAIL_CHECKOUT_...` – the correct name is `RETAIL_ORDERS_PERSISTENCE_PROVIDER`.
 
 Every service also has an in-memory mode (`*_PROVIDER=in-memory`) – handy for testing an image alone.
+
+
+> [!TIP]
+> **Remember from this chapter**
+> - ui is the only entry point; it calls the other four.
+> - Each service owns its database.
+> - All listen on 8080 and expose health + metrics.
+
+---
+
+| [[← 1. The big picture|01-The-Big-Picture]] | [[Home]] | [[3. The machines →|03-The-Machines]] |
+|:---|:---:|---:|

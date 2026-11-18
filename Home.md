@@ -1,31 +1,29 @@
-# Retail Store – DevOps Wiki
+# Retail Store — DevOps Wiki
 
-Everything about **how retail-store is built, shipped, run and watched** on our own (on-prem) servers.
-The application code comes from the upstream AWS sample; **all the DevOps around it is ours**.
+Welcome. This wiki explains **how retail-store is built, shipped, run and watched** on our own servers.
+It is written as a **journey**: read the chapters in order and, by the end, you'll understand every part and be ready for your first task.
 
-| Start here | |
-|---|---|
-| New to the project? | [[Onboarding]] |
-| What runs where? | [[Architecture]] · [[Infrastructure]] · [[Environments]] |
-| Which tool and why? | [[Tools]] |
-| How do I ship a change? | [[Workflow]] · [[CI-CD Pipelines\|CI-CD-Pipelines]] · [[GitOps]] |
-| Kubernetes platform | [[Kubernetes Platform\|Kubernetes-Platform]] · [[Secrets]] |
-| Monitoring | [[Monitoring]] |
-| The app itself | [[Services]] |
-| Something is broken | [[Runbook]] |
-| Who does what | [[Team and Tasks\|Team-and-Tasks]] |
-| Words you don't know | [[Glossary]] |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/journey-dark.svg">
+  <img src="images/journey.svg" alt="Journey" width="100%">
+</picture>
 
-## The two repos
-| Repo | Contains | Who changes it |
+## Start here
+**New to the project?** → [[1. The big picture|01-The-Big-Picture]] and follow the **Next →** link at the bottom of each page. About 60–90 minutes in total.
+
+| Act | Chapters | You will be able to… |
 |---|---|---|
-| [retail-store](https://github.com/Muhamed404/retail-store) | App source, Dockerfiles, `docker-compose.yml`, Jenkinsfiles, k6 | Developers + Jenkins reads it |
-| [retail-store-gitops](https://github.com/Muhamed404/retail-store-gitops) | Ansible, platform, Helm, ArgoCD, monitoring | Us + the Jenkins bot (image tags only) |
+| **1 · Understand** | [[1. The big picture|01-The-Big-Picture]] · [[2. The application|02-The-Application]] · [[3. The machines|03-The-Machines]] | explain the system on a whiteboard |
+| **2 · Toolbox** | [[4. Tools and why|04-Tools-and-Why]] · [[5. Environments|05-Environments]] | say why each tool exists |
+| **3 · Ship a change** | [[6. Git workflow|06-Git-Workflow]] · [[7. Build (CI)|07-Build-CI]] · [[8. Deploy (GitOps)|08-Deploy-GitOps]] | take code from a branch to prod |
+| **4 · Run it** | [[9. The platform|09-The-Platform]] · [[10. Secrets|10-Secrets]] · [[11. Monitoring|11-Monitoring]] · [[12. When things break|12-When-Things-Break]] | operate and fix it |
+| **5 · Contribute** | [[13. Your first task|13-Your-First-Task]] | ship your first change |
 
-Why two? Jenkins commits new image tags to the gitops repo. If that were the same repo, every tag commit would trigger a new build → endless loop. It also keeps "what the code is" apart from "what is deployed where". See [[GitOps]].
+**Reference:** [[Team and Tasks|Team-and-Tasks]] · [[Glossary]]
 
-## Rules that never change
-1. **Nothing secret in git.** Both repos are public. Use [[Secrets]] (Sealed Secrets / ansible-vault / Jenkins credentials).
-2. **Every change is a PR linked to an issue** (`Closes #N`).
-3. **Prod is never automatic.** A person opens the gate in Liveflow.
-4. **If you did it by hand, write it in code or in the [[Runbook]].**
+## Four rules that never change
+> [!IMPORTANT]
+> 1. **Nothing secret in git.** Both repos are public.
+> 2. **Every change is a PR linked to an issue** (`Closes #N`).
+> 3. **Prod is never automatic.** A person opens the gate in Liveflow.
+> 4. **If you did it by hand, put it in code or in the runbook.**

@@ -1,4 +1,13 @@
-# Monitoring & logging
+<sub>ACT 4 · RUN IT &nbsp;·&nbsp; CHAPTER 11 OF 13 &nbsp; ●●●●●●●●●●●○○</sub>
+
+# 11. Monitoring
+
+> **In this chapter you will learn** how metrics, logs and alerts flow and where to look.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/monitoring-dark.svg">
+  <img src="images/monitoring.svg" alt="Monitoring" width="100%">
+</picture>
 
 | What | dev | stg / prod |
 |---|---|---|
@@ -31,3 +40,15 @@ Requests/s · Error rate (5xx) · p95 latency · CPU · Memory · Pods ready.
 {namespace="retail-store", app="orders"} |= "ERROR"
 sum by (app) (rate({namespace="retail-store"} |= "Exception" [5m]))
 ```
+
+
+> [!TIP]
+> **Remember from this chapter**
+> - Metrics → Prometheus, logs → Loki.
+> - Grafana and Liveflow read both.
+> - Alerts reach a person through Alertmanager.
+
+---
+
+| [[← 10. Secrets|10-Secrets]] | [[Home]] | [[12. When things break →|12-When-Things-Break]] |
+|:---|:---:|---:|

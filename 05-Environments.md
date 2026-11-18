@@ -1,4 +1,8 @@
-# Environments
+<sub>ACT 2 · TOOLBOX &nbsp;·&nbsp; CHAPTER 5 OF 13 &nbsp; ●●●●●○○○○○○○○</sub>
+
+# 5. Environments
+
+> **In this chapter you will learn** how dev, staging and prod differ.
 
 | | dev | staging | prod |
 |---|---|---|---|
@@ -13,3 +17,15 @@
 | Who can deploy | any merge to dev | any merge to staging | operator/admin in Liveflow |
 
 The theme colour lets anyone see at a glance which environment they're looking at.
+
+
+> [!TIP]
+> **Remember from this chapter**
+> - dev = Compose, fast and cheap.
+> - staging = exactly like prod, auto-deployed.
+> - prod = manual gate. The UI colour tells you where you are.
+
+---
+
+| [[← 4. Tools and why|04-Tools-and-Why]] | [[Home]] | [[6. Git workflow →|06-Git-Workflow]] |
+|:---|:---:|---:|

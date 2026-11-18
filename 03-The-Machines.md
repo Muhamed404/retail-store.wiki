@@ -1,4 +1,13 @@
-# Infrastructure – machines and specs
+<sub>ACT 1 · UNDERSTAND &nbsp;·&nbsp; CHAPTER 3 OF 13 &nbsp; ●●●○○○○○○○○○○</sub>
+
+# 3. The machines
+
+> **In this chapter you will learn** which servers exist, what runs on each, their specs and network.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/machines-dark.svg">
+  <img src="images/machines.svg" alt="Machines" width="100%">
+</picture>
 
 > Fill the **IP** and **Actual** columns when the VMs are created (issue #2). Never put passwords here.
 
@@ -54,3 +63,15 @@
 3. `ansible-playbook playbooks/common.yml --limit <host>`.
 4. Role playbook (`harbor.yml`, `jenkins.yml`, `dev-server.yml`, `k8s-cluster.yml`).
 No manual install on servers. If you had to, add it to Ansible.
+
+
+> [!TIP]
+> **Remember from this chapter**
+> - ci-01 builds and stores images; dev-01 runs Compose.
+> - Two separate clusters: staging and prod.
+> - Every machine is built by Ansible, never by hand.
+
+---
+
+| [[← 2. The application|02-The-Application]] | [[Home]] | [[4. Tools and why →|04-Tools-and-Why]] |
+|:---|:---:|---:|

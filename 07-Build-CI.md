@@ -1,4 +1,13 @@
-# CI/CD pipelines (Jenkins)
+<sub>ACT 3 · SHIP A CHANGE &nbsp;·&nbsp; CHAPTER 7 OF 13 &nbsp; ●●●●●●●○○○○○○</sub>
+
+# 7. Build (CI)
+
+> **In this chapter you will learn** what Jenkins does on each merge and how a red build protects us.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/ci-pipeline-dark.svg">
+  <img src="images/ci-pipeline.svg" alt="Pipeline" width="100%">
+</picture>
 
 All Jenkinsfiles are in `retail-store/jenkins/`.
 
@@ -35,3 +44,15 @@ Build → Scan → Push → **Bump tag** (clone gitops repo, `yq -i '.<svc>.imag
 ## Image tags
 - Always the **short git sha** (`a1b2c3d`). Never `latest` in stg/prod.
 - The same image moves dev → stg → prod. We never rebuild for prod.
+
+
+> [!TIP]
+> **Remember from this chapter**
+> - Six stages; any failure stops the rest.
+> - Images are tagged with the git sha.
+> - Credentials have fixed IDs used by every Jenkinsfile.
+
+---
+
+| [[← 6. Git workflow|06-Git-Workflow]] | [[Home]] | [[8. Deploy (GitOps) →|08-Deploy-GitOps]] |
+|:---|:---:|---:|

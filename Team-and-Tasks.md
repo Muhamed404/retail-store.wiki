@@ -11,16 +11,17 @@ Tasks: [Issues](https://github.com/Muhamed404/retail-store/issues) · [Milestone
 | Manager | – | Priorities, reviews, unblocking, demo | Project lead |
 
 ## Timeline
-| Phase | Due | Main track |
+| Phase | Due | Technology |
 |---|---|---|
-| 0 Setup | 27 Nov 2026 | all |
-| 1 Containers | 4 Dec | A |
-| 2 Servers & CI | 18 Dec | B + A |
-| 3 Staging cluster | 1 Jan 2027 | B, then C |
-| 4 Helm & ArgoCD | 15 Jan | C + A |
-| 5 Monitoring | 15 Jan | C |
-| 6 Production | 29 Jan | B + C + A |
-| 7 Load test & demo | 5 Feb | all |
-| 8 Hardening (optional) | 26 Feb | all |
+| 0 Setup | 27 Nov | — |
+| 1 Infrastructure | 4 Dec | Linux · Ansible |
+| 2 Docker | 18 Dec | Docker · Compose · Harbor |
+| 3 Kubernetes | 8 Jan | kubeadm · platform · YAML |
+| 4 Jenkins | 15 Jan | Jenkins · CI |
+| 5 Helm & ArgoCD | 29 Jan | Helm · ArgoCD · GitOps |
+| 6 Monitoring | 12 Feb | Prometheus · Grafana · Loki |
+| 7 Production | 26 Feb | cluster-prod · the gate |
+| 8 Load test & demo | 5 Mar | k6 · Liveflow · demo |
+| 9 Hardening (optional) | 26 Mar | Security · SRE |
 
-Phases 1 and 2 overlap: track B builds servers while A writes Dockerfiles.
+All three people work on the same technology in each phase. See [[The plan|The-Plan]].

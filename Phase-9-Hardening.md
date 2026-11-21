@@ -1,17 +1,17 @@
-<sub>PROJECT PLAN · PHASE 8 OF 8 · 6 – 26 Feb · OPTIONAL</sub>
+<sub>PROJECT PLAN · PHASE 9 OF 9 · 8 – 26 Mar · OPTIONAL</sub>
 
-# Phase 8 · Hardening (optional)
+# Phase 9 · Hardening (optional)
 
 > [!NOTE]
 > **Goal:** Turn a working platform into a secure, resilient one — and prove it by breaking it on purpose.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/roadmap-p8-dark.svg">
-  <img src="images/roadmap-p8.svg" alt="Phase 8 in the roadmap" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="images/roadmap-p9-dark.svg">
+  <img src="images/roadmap-p9.svg" alt="Phase 9 in the roadmap" width="100%">
 </picture>
 
 > [!IMPORTANT]
-> Start this phase **only after Phase 7 is done**. Pick the tasks that teach the most — you don't have to do all ten.
+> Start this phase **only after Phase 8 is done**. Pick the tasks that teach the most — you don't have to do all ten.
 
 ## Before → after
 | Before this phase | After this phase |
@@ -58,5 +58,5 @@ Infrastructure as code for VMs, disaster recovery, Kubernetes security (RBAC, Ne
 
 ---
 
-| [[← Phase 7|Phase-7-Load-test-and-demo]] | [[The plan|The-Plan]] | [[Back to the plan →|The-Plan]] |
+| [[← Phase 8|Phase-8-Load-test-and-demo]] | [[The plan|The-Plan]] | [[Back to the plan →|The-Plan]] |
 |:---|:---:|---:|

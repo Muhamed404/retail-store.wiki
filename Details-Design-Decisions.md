@@ -1,6 +1,6 @@
-<sub>CHAPTER 1 OF 13 · UNDERSTAND</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 1. The big picture
+# Design decisions
 
 > [!NOTE]
 > **In short**
@@ -52,7 +52,3 @@ Jenkins writes the new image tag into git. If it wrote into the app repo, that c
 
 
 
----
-
-| [[← Home|Home]] | [[Home]] | [[2. The application →|02-The-Application]] |
-|:---|:---:|---:|

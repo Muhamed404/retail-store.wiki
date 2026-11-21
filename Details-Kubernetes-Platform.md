@@ -1,6 +1,6 @@
-<sub>CHAPTER 9 OF 13 · RUN IT</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 9. The platform
+# Kubernetes platform
 
 > [!NOTE]
 > **In short**
@@ -59,7 +59,3 @@ kubectl -n retail-store rollout status deploy/ui
 
 </details>
 
----
-
-| [[← 8. Deploy (GitOps)|08-Deploy-GitOps]] | [[Home]] | [[10. Secrets →|10-Secrets]] |
-|:---|:---:|---:|

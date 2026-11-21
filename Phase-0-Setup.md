@@ -10,11 +10,6 @@
   <img src="images/roadmap-p0.svg" alt="Phase 0 in the roadmap" width="100%">
 </picture>
 
-## Before → after
-| Before this phase | After this phase |
-|---|---|
-| Two repos, no rules, no shared understanding. | ✅ `dev`, `staging`, `main` branches with protection rules<br>✅ Everyone has run the shop locally and knows the 5 services |
-
 ## The tasks
 | Issue | Task | Track | Estimate | Needs first |
 |---|---|---|---|---|
@@ -31,9 +26,6 @@ Both tasks run in parallel.
 - [ ] Each person has commented what each service does
 
 Show it to the whole team, then close the milestone.
-
-## What you will learn
-Git branching & protection, the app architecture.
 
 ---
 

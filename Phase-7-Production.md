@@ -10,11 +10,6 @@
   <img src="images/roadmap-p7.svg" alt="Phase 7 in the roadmap" width="100%">
 </picture>
 
-## Before → after
-| Before this phase | After this phase |
-|---|---|
-| Everything works on staging. | ✅ **cluster-prod** with the same platform<br>✅ `values-prod.yaml` and an ArgoCD app with **manual** sync<br>✅ `Jenkinsfile.prod` with release and rollback<br>✅ Daily DB backups + Sealed Secrets key backup, restore tested<br>✅ Monitoring on prod |
-
 ## The tasks
 | Issue | Task | Track | Estimate | Needs first |
 |---|---|---|---|---|
@@ -35,9 +30,6 @@ Each issue has the full steps, files and check commands.
 - [ ] A database restored from backup into staging
 
 Show it to the whole team, then close the milestone.
-
-## What you will learn
-Reusing infrastructure code, manual promotion, disruption budgets, backup and restore.
 
 ---
 

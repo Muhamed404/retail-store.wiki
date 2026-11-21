@@ -10,11 +10,6 @@
   <img src="images/roadmap-p1.svg" alt="Phase 1 in the roadmap" width="100%">
 </picture>
 
-## Before → after
-| Before this phase | After this phase |
-|---|---|
-| No servers, or servers nobody can log into. | ✅ A table of every VM (IP, CPU, RAM, disk, OS)<br>✅ All 3 people can SSH to every VM with keys only<br>✅ `common.yml`: users, SSH hardening, firewall, time sync, Docker |
-
 ## The tasks
 | Issue | Task | Track | Estimate | Needs first |
 |---|---|---|---|---|
@@ -32,9 +27,6 @@ Each issue has the full steps, files and check commands.
 - [ ] Password SSH to any VM is refused
 
 Show it to the whole team, then close the milestone.
-
-## What you will learn
-Linux administration, SSH keys, firewalls, Ansible roles and idempotency.
 
 ---
 

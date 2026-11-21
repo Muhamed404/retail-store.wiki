@@ -10,11 +10,6 @@
   <img src="images/roadmap-p2.svg" alt="Phase 2 in the roadmap" width="100%">
 </picture>
 
-## Before → after
-| Before this phase | After this phase |
-|---|---|
-| Application source code only. | ✅ A small, non-root Docker image for each of the 5 services<br>✅ `docker-compose.yml`: 5 apps + 5 databases in the right order<br>✅ `.env.example` with every setting (real `.env` never committed)<br>✅ **Harbor**, our private registry, with TLS and a robot account |
-
 ## The tasks
 | Issue | Task | Track | Estimate | Needs first |
 |---|---|---|---|---|
@@ -37,9 +32,6 @@ The five Dockerfiles are independent — split them between the three of you. #1
 - [ ] Push an image to Harbor from one machine and pull it on another, no `insecure-registries`
 
 Show it to the whole team, then close the milestone.
-
-## What you will learn
-Multi-stage builds, layer caching, healthchecks, Compose dependencies, private registries and TLS.
 
 ---
 

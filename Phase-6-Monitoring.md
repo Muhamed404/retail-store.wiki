@@ -10,11 +10,6 @@
   <img src="images/roadmap-p6.svg" alt="Phase 6 in the roadmap" width="100%">
 </picture>
 
-## Before → after
-| Before this phase | After this phase |
-|---|---|
-| Working dev and staging, but no visibility. | ✅ Prometheus + cAdvisor watching dev-01<br>✅ kube-prometheus-stack on staging via ArgoCD<br>✅ ServiceMonitors for all 5 services<br>✅ Dashboards stored in git and 5 alert rules<br>✅ Loki + Promtail for logs |
-
 ## The tasks
 | Issue | Task | Track | Estimate | Needs first |
 |---|---|---|---|---|
@@ -36,9 +31,6 @@ Each issue has the full steps, files and check commands.
 - [ ] `{app="orders"} |= "ERROR"` in Grafana returns log lines
 
 Show it to the whole team, then close the milestone.
-
-## What you will learn
-Prometheus and PromQL, ServiceMonitors, dashboards as code, alert design, central logging.
 
 ---
 

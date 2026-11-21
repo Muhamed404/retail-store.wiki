@@ -1,6 +1,6 @@
-<sub>CHAPTER 4 OF 13 · TOOLBOX</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 4. Tools and why
+# Tools: why we chose each
 
 > [!NOTE]
 > **In short**
@@ -47,7 +47,3 @@
 
 </details>
 
----
-
-| [[← 3. The machines|03-The-Machines]] | [[Home]] | [[5. Environments →|05-Environments]] |
-|:---|:---:|---:|

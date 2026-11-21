@@ -1,6 +1,6 @@
-<sub>CHAPTER 6 OF 13 · SHIP A CHANGE</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 6. Git workflow
+# Git workflow
 
 > [!NOTE]
 > **In short**
@@ -59,7 +59,3 @@ Issue closes when the PR merges. Check all "Done when" boxes first.
 
 </details>
 
----
-
-| [[← 5. Environments|05-Environments]] | [[Home]] | [[7. Build (CI) →|07-Build-CI]] |
-|:---|:---:|---:|

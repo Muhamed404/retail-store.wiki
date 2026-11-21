@@ -8,15 +8,13 @@
   <img src="images/roadmap.svg" alt="Roadmap" width="100%">
 </picture>
 
-## Why this order
-```
-Infrastructure → Docker → Kubernetes → Jenkins → Helm & ArgoCD → Monitoring → Production → Load test
-   machines       images     run them    automate   deploy by git    watch it     go live     prove it
-```
-Every phase needs only what the earlier ones produced: Docker needs servers, Kubernetes runs the images, Jenkins automates what we did by hand, GitOps replaces `kubectl apply`, monitoring watches the running system, production repeats it all with a gate.
+## The order
+`Servers → Docker → Kubernetes → Jenkins → GitOps → Monitoring → Production → Load test`
+
+Each step needs what the one before it built.
 
 ## The phases at a glance
-| Phase | Dates | Technology | Result at the end | Tasks |
+| Phase | Dates | Technology | At the end we have | Tasks |
 |---|---|---|---|---|
 | [[0 · Setup|Phase-0-Setup]] | 23 – 27 Nov | Git | Everyone has access and the same picture of the project. | 2 |
 | [[1 · Infrastructure|Phase-1-Infrastructure]] | 30 Nov – 4 Dec | Linux · Ansible | Every server exists, is reachable, hardened and identical — built by Ansible, never by hand. | 2 |

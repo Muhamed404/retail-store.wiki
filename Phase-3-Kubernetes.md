@@ -10,11 +10,6 @@
   <img src="images/roadmap-p3.svg" alt="Phase 3 in the roadmap" width="100%">
 </picture>
 
-## Before → after
-| Before this phase | After this phase |
-|---|---|
-| A shop that runs on Docker Compose. No cluster. | ✅ **cluster-stg**: control plane + worker, pulling from Harbor<br>✅ MetalLB, ingress-nginx, cert-manager, Longhorn, Sealed Secrets<br>✅ The shop deployed with plain YAML from `k8s/` at `https://shop.stg.<domain>` |
-
 ## The tasks
 | Issue | Task | Track | Estimate | Needs first |
 |---|---|---|---|---|
@@ -36,9 +31,6 @@ Each issue has the full steps, files and check commands.
 - [ ] Delete the MySQL pod → products are still there (Longhorn)
 
 Show it to the whole team, then close the milestone.
-
-## What you will learn
-kubeadm/k3s, CNI, on-prem load balancing, ingress & TLS, storage, encrypted secrets, Deployments, probes, HPA.
 
 ---
 

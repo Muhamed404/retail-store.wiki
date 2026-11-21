@@ -13,11 +13,6 @@
 > [!IMPORTANT]
 > Start this phase **only after Phase 8 is done**. Pick the tasks that teach the most — you don't have to do all ten.
 
-## Before → after
-| Before this phase | After this phase |
-|---|---|
-| A full platform that works.<br>Admin access for everyone, any pod can talk to any pod, one control plane, untested recovery. | ✅ VMs created by Terraform<br>✅ Staging rebuilt from zero, recovery time measured<br>✅ Least-privilege access (RBAC)<br>✅ Only allowed traffic between services<br>✅ Restricted pods, signed images only<br>✅ 3 control planes in prod<br>✅ SLOs with burn-rate alerts<br>✅ Postmortems from game days<br>✅ Canary releases with automatic rollback |
-
 ## The tasks
 | Issue | Task | Track | Estimate | Needs first |
 |---|---|---|---|---|
@@ -52,9 +47,6 @@ Four small groups — each can run on its own:
 - [ ] One prod control plane powered off → shop keeps working
 - [ ] A bad canary version is rolled back by itself
 - [ ] At least one postmortem written, with its follow-up issues
-
-## What you will learn
-Infrastructure as code for VMs, disaster recovery, Kubernetes security (RBAC, NetworkPolicies, Pod Security, supply-chain signing), etcd & HA, SLOs and error budgets, incident response, progressive delivery.
 
 ---
 

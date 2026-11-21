@@ -10,11 +10,6 @@
   <img src="images/roadmap-p5.svg" alt="Phase 5 in the roadmap" width="100%">
 </picture>
 
-## Before → after
-| Before this phase | After this phase |
-|---|---|
-| Staging deployed by hand from YAML; Jenkins only knows dev. | ✅ A Helm chart per service + an umbrella chart<br>✅ `values-stg.yaml` — the only file that differs per environment<br>✅ ArgoCD with app-of-apps, auto-sync and self-heal<br>✅ `Jenkinsfile.staging` that commits the new tag to the gitops repo |
-
 ## The tasks
 | Issue | Task | Track | Estimate | Needs first |
 |---|---|---|---|---|
@@ -34,9 +29,6 @@ In order: #23 → #24 → #25 → #26.
 - [ ] `helm lint` is clean for every chart
 
 Show it to the whole team, then close the milestone.
-
-## What you will learn
-Helm templating and values, GitOps, ArgoCD apps and projects, promotion through git.
 
 ---
 

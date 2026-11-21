@@ -1,6 +1,6 @@
-<sub>CHAPTER 12 OF 13 · RUN IT</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 12. When things break
+# Runbook
 
 > [!NOTE]
 > **In short**
@@ -35,7 +35,7 @@ _TODO (issue #35): steps for MySQL / Postgres restore from backup._
 
 ## Rotate a secret
 1. Change password in the target system.
-2. Re-create SealedSecret for each cluster (see [[Secrets|10-Secrets]]), PR, merge.
+2. Re-create SealedSecret for each cluster (see [[Secrets|Details-Secrets]]), PR, merge.
 3. `kubectl -n retail-store rollout restart deploy/<svc>`.
 
 ## Add a new service
@@ -52,7 +52,3 @@ Dockerfile → compose entry → Jenkinsfiles service list → Helm chart → va
 
 </details>
 
----
-
-| [[← 11. Monitoring|11-Monitoring]] | [[Home]] | [[13. Your first task →|13-Your-First-Task]] |
-|:---|:---:|---:|

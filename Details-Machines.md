@@ -1,6 +1,6 @@
-<sub>CHAPTER 3 OF 13 · UNDERSTAND</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 3. The machines
+# Machines, specs, network
 
 > [!NOTE]
 > **In short**
@@ -78,7 +78,3 @@ No manual install on servers. If you had to, add it to Ansible.
 
 
 
----
-
-| [[← 2. The application|02-The-Application]] | [[Home]] | [[4. Tools and why →|04-Tools-and-Why]] |
-|:---|:---:|---:|

@@ -1,6 +1,6 @@
-<sub>CHAPTER 8 OF 13 · SHIP A CHANGE</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 8. Deploy (GitOps)
+# GitOps and ArgoCD
 
 > [!NOTE]
 > **In short**
@@ -46,7 +46,3 @@ helm/
 
 
 
----
-
-| [[← 7. Build (CI)|07-Build-CI]] | [[Home]] | [[9. The platform →|09-The-Platform]] |
-|:---|:---:|---:|

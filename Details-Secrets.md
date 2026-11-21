@@ -1,6 +1,6 @@
-<sub>CHAPTER 10 OF 13 · RUN IT</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 10. Secrets
+# Secrets
 
 > [!NOTE]
 > **In short**
@@ -34,13 +34,9 @@ Each cluster has its **own key** → seal separately for stg and prod.
 ## If a secret leaks
 1. Rotate it immediately (new password in the system).
 2. Re-seal / update Jenkins credential.
-3. Note it in the [[Runbook|12-When-Things-Break]] log. Rewriting git history does not "un-leak" it.
+3. Note it in the [[Runbook|Details-Runbook]] log. Rewriting git history does not "un-leak" it.
 
 `.gitignore` already blocks `.env*`, `*.key`, `kubeconfig`, `k8s/**/secret.yaml`.
 
 
 
----
-
-| [[← 9. The platform|09-The-Platform]] | [[Home]] | [[11. Monitoring →|11-Monitoring]] |
-|:---|:---:|---:|

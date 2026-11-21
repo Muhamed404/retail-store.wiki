@@ -1,6 +1,6 @@
-<sub>CHAPTER 11 OF 13 · RUN IT</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 11. Monitoring
+# Monitoring
 
 > [!NOTE]
 > **In short**
@@ -49,7 +49,3 @@ sum by (app) (rate({namespace="retail-store"} |= "Exception" [5m]))
 
 </details>
 
----
-
-| [[← 10. Secrets|10-Secrets]] | [[Home]] | [[12. When things break →|12-When-Things-Break]] |
-|:---|:---:|---:|

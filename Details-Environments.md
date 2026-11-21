@@ -1,6 +1,6 @@
-<sub>CHAPTER 5 OF 13 · TOOLBOX</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 5. Environments
+# dev, staging, prod compared
 
 > [!NOTE]
 > **In short**
@@ -24,7 +24,3 @@ The theme colour lets anyone see at a glance which environment they're looking a
 
 
 
----
-
-| [[← 4. Tools and why|04-Tools-and-Why]] | [[Home]] | [[6. Git workflow →|06-Git-Workflow]] |
-|:---|:---:|---:|

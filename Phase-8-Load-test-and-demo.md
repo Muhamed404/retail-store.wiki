@@ -10,11 +10,6 @@
   <img src="images/roadmap-p8.svg" alt="Phase 8 in the roadmap" width="100%">
 </picture>
 
-## Before → after
-| Before this phase | After this phase |
-|---|---|
-| A complete platform never tested under pressure. | ✅ k6 load test runnable from Jenkins and Liveflow<br>✅ HPA and resources tuned from real numbers<br>✅ Liveflow connected to dev, staging and prod<br>✅ A runbook someone else can follow<br>✅ A rehearsed 15-minute demo |
-
 ## The tasks
 | Issue | Task | Track | Estimate | Needs first |
 |---|---|---|---|---|
@@ -35,9 +30,6 @@ Each issue has the full steps, files and check commands.
 - [ ] Full demo twice: commit → dev → staging → gate → load test → rollback
 
 Show it to the whole team, then close the milestone.
-
-## What you will learn
-Load testing, autoscaling, operational docs, presenting technical work.
 
 ---
 

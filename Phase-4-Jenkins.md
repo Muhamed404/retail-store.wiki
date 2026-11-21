@@ -10,11 +10,6 @@
   <img src="images/roadmap-p4.svg" alt="Phase 4 in the roadmap" width="100%">
 </picture>
 
-## Before → after
-| Before this phase | After this phase |
-|---|---|
-| Everything is built and deployed by hand. | ✅ Jenkins with plugins and the agreed credential IDs<br>✅ **dev-01** ready for deployment (`deploy` user, no sudo)<br>✅ `Jenkinsfile.dev`: build → scan → push → deploy → smoke test<br>✅ Trivy scanning stops builds with CRITICAL findings |
-
 ## The tasks
 | Issue | Task | Track | Estimate | Needs first |
 |---|---|---|---|---|
@@ -34,9 +29,6 @@ Each issue has the full steps, files and check commands.
 - [ ] No secret is printed in the console log
 
 Show it to the whole team, then close the milestone.
-
-## What you will learn
-Jenkins pipelines, credentials, webhooks, SSH deploys, image scanning.
 
 ---
 

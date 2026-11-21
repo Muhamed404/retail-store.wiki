@@ -1,6 +1,6 @@
-<sub>CHAPTER 7 OF 13 · SHIP A CHANGE</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 7. Build (CI)
+# Jenkins pipelines
 
 > [!NOTE]
 > **In short**
@@ -55,7 +55,3 @@ Build → Scan → Push → **Bump tag** (clone gitops repo, `yq -i '.<svc>.imag
 
 
 
----
-
-| [[← 6. Git workflow|06-Git-Workflow]] | [[Home]] | [[8. Deploy (GitOps) →|08-Deploy-GitOps]] |
-|:---|:---:|---:|

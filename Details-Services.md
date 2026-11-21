@@ -1,6 +1,6 @@
-<sub>CHAPTER 2 OF 13 · UNDERSTAND</sub>
+<sub>DETAILS · you do not need this page to start</sub>
 
-# 2. The application
+# Services and settings
 
 > [!NOTE]
 > **In short**
@@ -40,7 +40,3 @@ Every service also has an in-memory mode (`*_PROVIDER=in-memory`) – handy for 
 
 </details>
 
----
-
-| [[← 1. The big picture|01-The-Big-Picture]] | [[Home]] | [[3. The machines →|03-The-Machines]] |
-|:---|:---:|---:|

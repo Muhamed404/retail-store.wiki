@@ -1,6 +1,6 @@
 # The plan
 
-**9 phases, 41 tasks, 15 weeks** — plus an optional **Phase 9 Hardening** (10 tasks, 3 weeks).
+**9 phases, 42 tasks, 15 weeks** — plus an optional **Phase 9 Hardening** (10 tasks, 3 weeks).
 **One technology per phase.** Each phase builds on the one before and ends with something you can **show working**.
 
 <picture>
@@ -16,7 +16,7 @@ Each step needs what the one before it built.
 ## The phases at a glance
 | Phase | Dates | Technology | At the end we have | Tasks |
 |---|---|---|---|---|
-| [[0 · Setup|Phase-0-Setup]] | 23 – 27 Nov | Git | Everyone has access and the same picture of the project. | 2 |
+| [[0 · Setup|Phase-0-Setup]] | 23 – 27 Nov | Git | Everyone has access and the same picture of the project; every name and IP is fixed. | 3 |
 | [[1 · Infrastructure|Phase-1-Infrastructure]] | 30 Nov – 4 Dec | Linux · Ansible | Every server exists, is reachable, hardened and identical — built by Ansible, never by hand. | 2 |
 | [[2 · Docker|Phase-2-Docker]] | 7 – 18 Dec | Docker · Compose · Harbor | The whole shop runs with one command, and our images live in our own registry. | 7 |
 | [[3 · Kubernetes|Phase-3-Kubernetes]] | 21 Dec – 8 Jan | kubeadm · platform · YAML | The shop runs on Kubernetes with HTTPS and persistent data. | 6 |

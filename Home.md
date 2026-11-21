@@ -13,6 +13,7 @@ We are building **the road that takes a small online shop from a developer’s l
 | understand the project | [[Start with page 1 →|1-The-Project]] |
 | know what we build and **when** | [[The plan|The-Plan]] |
 | start working | [[Your first task|7-Your-First-Task]] |
+| look up a name, IP, port or label | [[Constants]] |
 | look up a word | [[Glossary]] |
 | see who does what | [[Team and Tasks|Team-and-Tasks]] |
 

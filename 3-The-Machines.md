@@ -20,7 +20,7 @@
 
 A *cluster* is a group of servers managed by Kubernetes. It restarts apps that crash and adds copies when many people visit.
 
-**More:** [[Sizes, IPs, ports|Details-Machines]]
+**More:** [[Sizes, IPs, ports|Details-Machines]] · [[All names and IPs|Constants]]
 
 ---
 

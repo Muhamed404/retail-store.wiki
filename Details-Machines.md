@@ -13,61 +13,25 @@
   <img src="images/machines.svg" alt="Machines" width="100%">
 </picture>
 
-> Fill the **IP** and **Actual** columns when the VMs are created (issue #2). Never put passwords here.
+> IPs are the proposed plan from [[Constants]] (🟡 until confirmed in #52). Fill **Actual** when the VMs exist (issue #2). Never put passwords here.
 
 ## Machines
 | Hostname | Role | vCPU | RAM | Disk | OS | IP | Actual (fill in) |
 |---|---|---|---|---|---|---|---|
-| `dev-01` | Dev server: Compose stack + Prometheus/cAdvisor | 4 | 8 GB | 60 GB | Ubuntu 24.04 | TBD | |
-| `ci-01` | Jenkins + Harbor | 4 | 8 GB | 40 GB + **100 GB** data | Ubuntu 24.04 | TBD | |
-| `stg-cp-01` | cluster-stg control plane | 2 | 4 GB | 40 GB | Ubuntu 24.04 | TBD | |
-| `stg-wk-01` | cluster-stg worker (apps, DBs, monitoring) | 4 | 8 GB | 40 GB + **80 GB** Longhorn | Ubuntu 24.04 | TBD | |
-| `prod-cp-01` | cluster-prod control plane | 2 | 4 GB | 40 GB | Ubuntu 24.04 | TBD | |
-| `prod-wk-01` | cluster-prod worker | 4 | 8 GB | 40 GB + **80 GB** Longhorn | Ubuntu 24.04 | TBD | |
-| *(optional)* `prod-wk-02` | 2nd prod worker – real HA + Longhorn replica 2 | 4 | 8 GB | 40 + 80 GB | Ubuntu 24.04 | TBD | |
-| `liveflow-01` | Liveflow dashboard (can share ci-01) | 2 | 2 GB | 20 GB | Ubuntu 24.04 | TBD | |
+| `dev-01` | Dev server: Compose stack + Prometheus/cAdvisor | 4 | 8 GB | 60 GB | Ubuntu 24.04 | `192.168.64.10` 🟡 | |
+| `ci-01` | Jenkins + Harbor | 4 | 8 GB | 40 GB + **100 GB** data | Ubuntu 24.04 | `192.168.64.11` 🟡 | |
+| `stg-cp-01` | cluster-stg control plane | 2 | 4 GB | 40 GB | Ubuntu 24.04 | `192.168.64.20` 🟡 | |
+| `stg-wk-01` | cluster-stg worker (apps, DBs, monitoring) | 4 | 8 GB | 40 GB + **80 GB** Longhorn | Ubuntu 24.04 | `192.168.64.21` 🟡 | |
+| `prod-cp-01` | cluster-prod control plane | 2 | 4 GB | 40 GB | Ubuntu 24.04 | `192.168.64.30` 🟡 | |
+| `prod-wk-01` | cluster-prod worker | 4 | 8 GB | 40 GB + **80 GB** Longhorn | Ubuntu 24.04 | `192.168.64.31` 🟡 | |
+| *(optional)* `prod-wk-02` | 2nd prod worker – real HA + Longhorn replica 2 | 4 | 8 GB | 40 + 80 GB | Ubuntu 24.04 | `192.168.64.32` 🟡 | |
+| `liveflow-01` | Liveflow dashboard (can share ci-01) | 2 | 2 GB | 20 GB | Ubuntu 24.04 | `192.168.64.40` 🟡 | |
 
 **Total minimum:** ~20 vCPU, ~40 GB RAM, ~600 GB disk.
 **Low on resources?** Use **k3s single-node** per cluster (`stg-01`, `prod-01`, 4 vCPU / 8 GB each) – write the decision in the table.
 
 ## Network
-| Item | Value |
-|---|---|
-| Internal domain | `<domain>` (to decide) |
-| MetalLB pool – stg | e.g. `x.x.x.240–245` (reserve with network owner) |
-| MetalLB pool – prod | e.g. `x.x.x.246–250` |
-| DNS | `*.stg.<domain>` → stg ingress IP, `*.prod.<domain>` / `shop.<domain>` → prod ingress IP, `harbor.<domain>`, `jenkins.<domain>` → ci-01 |
-
-<details>
-<summary><b>Ports</b></summary>
-
-| Host | Port | What |
-|---|---|---|
-| all | 22 | SSH (keys only) |
-| dev-01 | 8888 | shop ui |
-| dev-01 | 9090 | Prometheus (dev) |
-| ci-01 | 443 | Harbor |
-| ci-01 | 8080 / 443 | Jenkins |
-| k8s cp | 6443 | Kubernetes API |
-| k8s nodes | 80/443 via MetalLB IP | ingress |
-
-</details>
-
-<details>
-<summary><b>URLs (after setup)</b></summary>
-
-| URL | What |
-|---|---|
-| `https://jenkins.<domain>` | Jenkins |
-| `https://harbor.<domain>` | Harbor |
-| `http://dev-01:8888` | Shop – dev |
-| `https://shop.stg.<domain>` | Shop – staging |
-| `https://shop.<domain>` | Shop – prod |
-| `https://argocd.stg.<domain>` | ArgoCD |
-| `https://grafana.{stg,prod}.<domain>` | Grafana |
-| `https://longhorn.{stg,prod}.<domain>` | Longhorn UI (internal only) |
-
-</details>
+Subnet, gateway, DNS, MetalLB ranges, pod / service CIDRs and every DNS name are on **[[Constants]]** (single source of truth). 🟡 = proposed, confirmed in Phase 0 (#52).
 
 ## How a machine is built
 1. VM created with Ubuntu + our SSH keys.

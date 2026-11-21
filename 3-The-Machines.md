@@ -12,6 +12,7 @@
 
 | Machine | What it does |
 |---|---|
+| **dns-01** | turns names (`harbor.retail.internal`) into IP addresses for everyone |
 | **ci-01** | builds and stores the packages (Jenkins + Harbor) |
 | **dev-01** | runs the shop for developers |
 | **cluster-stg** | runs the shop like production, for testing |

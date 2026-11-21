@@ -17,7 +17,8 @@ Legend: ✅ **decided** · 🟡 **DECIDE** — a proposed value, confirmed in Ph
 | Internal domain | `retail.internal` | 🟡 `.internal` is reserved for private networks, it never clashes with a real domain |
 | LAN subnet | `192.168.64.0/24` | 🟡 confirm with the network owner |
 | Gateway | `192.168.64.1` | 🟡 |
-| DNS server | `192.168.64.1` | 🟡 where the `*.retail.internal` records live |
+| DNS server | `192.168.64.53` (`dns-01`, BIND9) | ✅ our own, answers for `retail.internal` ([#53](https://github.com/Muhamed404/retail-store/issues/53)) |
+| DNS forwarder | `192.168.64.1` (the router) | 🟡 everything that is not `retail.internal` |
 | DHCP range | must **not** include `.10–.99` or `.200–.229` | 🟡 reserve those for us |
 | MetalLB pool — staging | `192.168.64.200 – 192.168.64.209` | 🟡 |
 | MetalLB pool — prod | `192.168.64.210 – 192.168.64.219` | 🟡 |
@@ -32,6 +33,7 @@ Legend: ✅ **decided** · 🟡 **DECIDE** — a proposed value, confirmed in Ph
 
 | Hostname | IP | Role | OS |
 |---|---|---|---|
+| `dns-01` | `192.168.64.53` | DNS server (BIND9) for `retail.internal` | Ubuntu 24.04 LTS |
 | `dev-01` | `192.168.64.10` | Compose stack + Prometheus/cAdvisor | Ubuntu 24.04 LTS |
 | `ci-01` | `192.168.64.11` | Jenkins + Harbor | Ubuntu 24.04 LTS |
 | `stg-cp-01` | `192.168.64.20` | cluster-stg control plane | Ubuntu 24.04 LTS |
@@ -41,12 +43,13 @@ Legend: ✅ **decided** · 🟡 **DECIDE** — a proposed value, confirmed in Ph
 | `prod-wk-02` *(optional)* | `192.168.64.32` | 2nd prod worker | Ubuntu 24.04 LTS |
 | `liveflow-01` | `192.168.64.40` | Liveflow | Ubuntu 24.04 LTS |
 
-Rule ✅: **static IPs**, hostname = the name above, timezone **UTC** on every server. Sizes: [[Machines details|Details-Machines]].
+Rule ✅: **static IPs**, hostname = the name above, timezone **UTC**, resolver `192.168.64.53` + search domain `retail.internal` on every server. Sizes: [[Machines details|Details-Machines]].
 
 ## 3. DNS names ✅ (pattern) · 🟡 (domain)
 
 | Name | Points to |
 |---|---|
+| `<hostname>.retail.internal` | every machine in §2 (e.g. `ci-01.retail.internal`) |
 | `harbor.retail.internal` | `ci-01` |
 | `jenkins.retail.internal` | `ci-01` |
 | `shop.dev.retail.internal` | `dev-01` (port `8888`) |

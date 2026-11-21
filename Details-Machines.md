@@ -26,8 +26,9 @@
 | `prod-wk-01` | cluster-prod worker | 4 | 8 GB | 40 GB + **80 GB** Longhorn | Ubuntu 24.04 | `192.168.64.31` 🟡 | |
 | *(optional)* `prod-wk-02` | 2nd prod worker – real HA + Longhorn replica 2 | 4 | 8 GB | 40 + 80 GB | Ubuntu 24.04 | `192.168.64.32` 🟡 | |
 | `liveflow-01` | Liveflow dashboard (can share ci-01) | 2 | 2 GB | 20 GB | Ubuntu 24.04 | `192.168.64.40` 🟡 | |
+| `dns-01` | DNS server (BIND9) for `retail.internal` | 1 | 1 GB | 10 GB | Ubuntu 24.04 | `192.168.64.53` 🟡 | |
 
-**Total minimum:** ~20 vCPU, ~40 GB RAM, ~600 GB disk.
+**Total minimum:** ~21 vCPU, ~41 GB RAM, ~610 GB disk.
 **Low on resources?** Use **k3s single-node** per cluster (`stg-01`, `prod-01`, 4 vCPU / 8 GB each) – write the decision in the table.
 
 ## Network

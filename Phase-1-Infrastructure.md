@@ -3,7 +3,7 @@
 # Phase 1 · Infrastructure
 
 > [!NOTE]
-> **Goal:** Every server exists, is reachable, hardened and identical — built by Ansible, never by hand.
+> **Goal:** Every server exists, is reachable by name, hardened and identical — built by Ansible, never by hand.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/roadmap-p1-dark.svg">
@@ -15,16 +15,18 @@
 |---|---|---|---|---|
 | [#2](https://github.com/Muhamed404/retail-store/issues/2) | Inventory servers/VMs and access | B · Infra | 0.5 day | — |
 | [#10](https://github.com/Muhamed404/retail-store/issues/10) | Ansible role: common (base hardening) | B · Infra | 1–2 days | #2 |
+| [#53](https://github.com/Muhamed404/retail-store/issues/53) | DNS server: BIND9 on dns-01 for retail.internal | B · Infra | 1 day | #2 #10 |
 
 Each issue has the full steps, files and check commands.
 
 ## In what order
-#2 first (we need the list of machines), then #10 on all of them.
+#2 first (the list of machines), then #10 on all of them, then #53 on `dns-01`. After #53, re-run `common.yml` so every server uses our DNS.
 
 ## The phase is done when you can show this
 - [ ] `ansible all -m ping` → all green
 - [ ] Run the playbook twice → second run says `changed=0`
 - [ ] Password SSH to any VM is refused
+- [ ] `dig harbor.retail.internal` and `dig x.stg.retail.internal` answer from every server
 
 Show it to the whole team, then close the milestone.
 

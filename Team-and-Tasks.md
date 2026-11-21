@@ -14,7 +14,7 @@ Tasks: [Issues](https://github.com/Muhamed404/retail-store/issues) · [Milestone
 | Phase | Due | Technology |
 |---|---|---|
 | 0 Setup | 27 Nov | — |
-| 1 Infrastructure | 4 Dec | Linux · Ansible |
+| 1 Infrastructure | 4 Dec | Linux · Ansible · DNS |
 | 2 Docker | 18 Dec | Docker · Compose · Harbor |
 | 3 Kubernetes | 8 Jan | kubeadm · platform · YAML |
 | 4 Jenkins | 15 Jan | Jenkins · CI |

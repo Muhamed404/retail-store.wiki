@@ -1,8 +1,12 @@
-<sub>ACT 3 · SHIP A CHANGE &nbsp;·&nbsp; CHAPTER 7 OF 13 &nbsp; ●●●●●●●○○○○○○</sub>
+<sub>CHAPTER 7 OF 13 · SHIP A CHANGE</sub>
 
 # 7. Build (CI)
 
-> **In this chapter you will learn** what Jenkins does on each merge and how a red build protects us.
+> [!NOTE]
+> **In short**
+> - Six stages; any failure stops the rest.
+> - Images are tagged with the git sha.
+> - Credentials have fixed IDs used by every Jenkinsfile.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/ci-pipeline-dark.svg">
@@ -34,23 +38,22 @@ Build → Scan → Push → **Bump tag** (clone gitops repo, `yq -i '.<svc>.imag
 - `rollback`: write the previous tag (from gitops git history) → commit.
 - Jenkins **does not sync** prod. The gate is in Liveflow.
 
-## Jenkins credentials (IDs are fixed – Jenkinsfiles use them)
+<details>
+<summary><b>Jenkins credentials</b></summary>
+
 | ID | Type | Used for |
 |---|---|---|
 | `harbor-robot` | username/password | push images |
 | `dev-ssh-key` | SSH private key | deploy to dev-01 |
 | `github-bot` | token | commit tags to gitops repo |
 
+</details>
+
 ## Image tags
 - Always the **short git sha** (`a1b2c3d`). Never `latest` in stg/prod.
 - The same image moves dev → stg → prod. We never rebuild for prod.
 
 
-> [!TIP]
-> **Remember from this chapter**
-> - Six stages; any failure stops the rest.
-> - Images are tagged with the git sha.
-> - Credentials have fixed IDs used by every Jenkinsfile.
 
 ---
 

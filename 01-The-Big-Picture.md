@@ -1,8 +1,12 @@
-<sub>ACT 1 · UNDERSTAND &nbsp;·&nbsp; CHAPTER 1 OF 13 &nbsp; ●○○○○○○○○○○○○</sub>
+<sub>CHAPTER 1 OF 13 · UNDERSTAND</sub>
 
 # 1. The big picture
 
-> **In this chapter you will learn** what this project is, the path a change takes, and why it is built this way.
+> [!NOTE]
+> **In short**
+> - One image is built once and promoted dev → staging → prod.
+> - dev and staging update by themselves; prod waits for a person.
+> - Two repos: app code, and deploy state (gitops).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/delivery-path-dark.svg">
@@ -47,11 +51,6 @@ Jenkins writes the new image tag into git. If it wrote into the app repo, that c
 </details>
 
 
-> [!TIP]
-> **Remember from this chapter**
-> - One image is built once and promoted dev → staging → prod.
-> - dev and staging update by themselves; prod waits for a person.
-> - Two repos: app code, and deploy state (gitops).
 
 ---
 

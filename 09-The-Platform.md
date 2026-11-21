@@ -1,8 +1,12 @@
-<sub>ACT 4 · RUN IT &nbsp;·&nbsp; CHAPTER 9 OF 13 &nbsp; ●●●●●●●●●○○○○</sub>
+<sub>CHAPTER 9 OF 13 · RUN IT</sub>
 
 # 9. The platform
 
-> **In this chapter you will learn** the layers inside each Kubernetes cluster and how traffic gets in.
+> [!NOTE]
+> **In short**
+> - Installed bottom-up: machines → Kubernetes → traffic → storage → GitOps → apps.
+> - MetalLB + ingress + cert-manager replace a cloud load balancer.
+> - Every workload follows the same rules.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/platform-dark.svg">
@@ -42,7 +46,9 @@ Every cluster gets the same base components, in this order:
 - Namespace: `retail-store`. Monitoring: `monitoring`.
 - prod: PodDisruptionBudget `minAvailable: 1`, HPA min 2.
 
-## Useful commands
+<details>
+<summary><b>Useful commands</b></summary>
+
 ```bash
 kubectl config use-context stg            # or prod
 kubectl -n retail-store get pods,svc,ingress,hpa
@@ -51,12 +57,7 @@ kubectl -n retail-store describe pod <pod>   # why it's not starting
 kubectl -n retail-store rollout status deploy/ui
 ```
 
-
-> [!TIP]
-> **Remember from this chapter**
-> - Installed bottom-up: machines → Kubernetes → traffic → storage → GitOps → apps.
-> - MetalLB + ingress + cert-manager replace a cloud load balancer.
-> - Every workload follows the same rules.
+</details>
 
 ---
 

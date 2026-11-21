@@ -1,8 +1,12 @@
-<sub>ACT 3 · SHIP A CHANGE &nbsp;·&nbsp; CHAPTER 6 OF 13 &nbsp; ●●●●●●○○○○○○○</sub>
+<sub>CHAPTER 6 OF 13 · SHIP A CHANGE</sub>
 
 # 6. Git workflow
 
-> **In this chapter you will learn** how to take a task, branch, open a PR and promote it.
+> [!NOTE]
+> **In short**
+> - Every change = issue + branch + PR.
+> - PRs move code dev → staging → main.
+> - Automation does everything after the merge.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/git-flow-dark.svg">
@@ -46,17 +50,14 @@ Issue closes when the PR merges. Check all "Done when" boxes first.
 | staging | yes | 1 | no |
 | main | yes | 1 | no |
 
-## Weekly rhythm (suggestion)
+<details>
+<summary><b>Weekly rhythm</b></summary>
+
 - **Sun/Mon:** 30 min planning – pick the week's issues.
 - **Daily:** 10 min async update in chat: done / doing / blocked.
 - **Thu:** demo what got merged, update the wiki.
 
-
-> [!TIP]
-> **Remember from this chapter**
-> - Every change = issue + branch + PR.
-> - PRs move code dev → staging → main.
-> - Automation does everything after the merge.
+</details>
 
 ---
 

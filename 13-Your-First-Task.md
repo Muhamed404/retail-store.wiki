@@ -1,8 +1,12 @@
-<sub>ACT 5 · CONTRIBUTE &nbsp;·&nbsp; CHAPTER 13 OF 13 &nbsp; ●●●●●●●●●●●●●</sub>
+<sub>CHAPTER 13 OF 13 · CONTRIBUTE</sub>
 
 # 13. Your first task
 
-> **In this chapter you will learn** how to get set up and ship your first change.
+> [!NOTE]
+> **In short**
+> - Set up access and tools on day one.
+> - Take an issue, follow its steps and “Done when” list.
+> - Ask early — blocked is a normal status.
 
 1. Get added as collaborator on both repos.
 2. Send your **public** SSH key to the lead → added to all servers.
@@ -21,11 +25,6 @@
 6. After merge, watch it in Jenkins and Liveflow.
 
 
-> [!TIP]
-> **Remember from this chapter**
-> - Set up access and tools on day one.
-> - Take an issue, follow its steps and “Done when” list.
-> - Ask early — blocked is a normal status.
 
 ---
 

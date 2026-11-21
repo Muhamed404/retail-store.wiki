@@ -1,8 +1,12 @@
-<sub>ACT 4 · RUN IT &nbsp;·&nbsp; CHAPTER 11 OF 13 &nbsp; ●●●●●●●●●●●○○</sub>
+<sub>CHAPTER 11 OF 13 · RUN IT</sub>
 
 # 11. Monitoring
 
-> **In this chapter you will learn** how metrics, logs and alerts flow and where to look.
+> [!NOTE]
+> **In short**
+> - Metrics → Prometheus, logs → Loki.
+> - Grafana and Liveflow read both.
+> - Alerts reach a person through Alertmanager.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/monitoring-dark.svg">
@@ -35,18 +39,15 @@ Requests/s · Error rate (5xx) · p95 latency · CPU · Memory · Pods ready.
 | NodeDiskAlmostFull | < 15% free | warning |
 | PVCAlmostFull | > 85% used | warning |
 
-## Logs query examples (Grafana → Explore → Loki)
+<details>
+<summary><b>Logs query examples</b></summary>
+
 ```
 {namespace="retail-store", app="orders"} |= "ERROR"
 sum by (app) (rate({namespace="retail-store"} |= "Exception" [5m]))
 ```
 
-
-> [!TIP]
-> **Remember from this chapter**
-> - Metrics → Prometheus, logs → Loki.
-> - Grafana and Liveflow read both.
-> - Alerts reach a person through Alertmanager.
+</details>
 
 ---
 

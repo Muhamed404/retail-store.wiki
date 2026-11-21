@@ -1,8 +1,12 @@
-<sub>ACT 3 · SHIP A CHANGE &nbsp;·&nbsp; CHAPTER 8 OF 13 &nbsp; ●●●●●●●●○○○○○</sub>
+<sub>CHAPTER 8 OF 13 · SHIP A CHANGE</sub>
 
 # 8. Deploy (GitOps)
 
-> **In this chapter you will learn** how ArgoCD deploys from git, and how the prod gate works.
+> [!NOTE]
+> **In short**
+> - To deploy, change git — never the cluster.
+> - staging syncs by itself; prod waits for the gate.
+> - Rollback = put the previous tag back.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/gitops-dark.svg">
@@ -41,11 +45,6 @@ helm/
 - Changes to charts → PR to gitops `main`, test with `helm template` first.
 
 
-> [!TIP]
-> **Remember from this chapter**
-> - To deploy, change git — never the cluster.
-> - staging syncs by itself; prod waits for the gate.
-> - Rollback = put the previous tag back.
 
 ---
 

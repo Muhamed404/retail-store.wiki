@@ -1,8 +1,12 @@
-<sub>ACT 2 · TOOLBOX &nbsp;·&nbsp; CHAPTER 5 OF 13 &nbsp; ●●●●●○○○○○○○○</sub>
+<sub>CHAPTER 5 OF 13 · TOOLBOX</sub>
 
 # 5. Environments
 
-> **In this chapter you will learn** how dev, staging and prod differ.
+> [!NOTE]
+> **In short**
+> - dev = Compose, fast and cheap.
+> - staging = exactly like prod, auto-deployed.
+> - prod = manual gate. The UI colour tells you where you are.
 
 | | dev | staging | prod |
 |---|---|---|---|
@@ -19,11 +23,6 @@
 The theme colour lets anyone see at a glance which environment they're looking at.
 
 
-> [!TIP]
-> **Remember from this chapter**
-> - dev = Compose, fast and cheap.
-> - staging = exactly like prod, auto-deployed.
-> - prod = manual gate. The UI colour tells you where you are.
 
 ---
 

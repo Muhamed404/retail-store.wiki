@@ -1,8 +1,12 @@
-<sub>ACT 1 · UNDERSTAND &nbsp;·&nbsp; CHAPTER 3 OF 13 &nbsp; ●●●○○○○○○○○○○</sub>
+<sub>CHAPTER 3 OF 13 · UNDERSTAND</sub>
 
 # 3. The machines
 
-> **In this chapter you will learn** which servers exist, what runs on each, their specs and network.
+> [!NOTE]
+> **In short**
+> - ci-01 builds and stores images; dev-01 runs Compose.
+> - Two separate clusters: staging and prod.
+> - Every machine is built by Ansible, never by hand.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/machines-dark.svg">
@@ -34,7 +38,9 @@
 | MetalLB pool – prod | e.g. `x.x.x.246–250` |
 | DNS | `*.stg.<domain>` → stg ingress IP, `*.prod.<domain>` / `shop.<domain>` → prod ingress IP, `harbor.<domain>`, `jenkins.<domain>` → ci-01 |
 
-## Ports
+<details>
+<summary><b>Ports</b></summary>
+
 | Host | Port | What |
 |---|---|---|
 | all | 22 | SSH (keys only) |
@@ -45,7 +51,11 @@
 | k8s cp | 6443 | Kubernetes API |
 | k8s nodes | 80/443 via MetalLB IP | ingress |
 
-## URLs (after setup)
+</details>
+
+<details>
+<summary><b>URLs (after setup)</b></summary>
+
 | URL | What |
 |---|---|
 | `https://jenkins.<domain>` | Jenkins |
@@ -57,6 +67,8 @@
 | `https://grafana.{stg,prod}.<domain>` | Grafana |
 | `https://longhorn.{stg,prod}.<domain>` | Longhorn UI (internal only) |
 
+</details>
+
 ## How a machine is built
 1. VM created with Ubuntu + our SSH keys.
 2. Added to `ansible/inventory/hosts.ini`.
@@ -65,11 +77,6 @@
 No manual install on servers. If you had to, add it to Ansible.
 
 
-> [!TIP]
-> **Remember from this chapter**
-> - ci-01 builds and stores images; dev-01 runs Compose.
-> - Two separate clusters: staging and prod.
-> - Every machine is built by Ansible, never by hand.
 
 ---
 

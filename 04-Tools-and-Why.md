@@ -1,8 +1,12 @@
-<sub>ACT 2 · TOOLBOX &nbsp;·&nbsp; CHAPTER 4 OF 13 &nbsp; ●●●●○○○○○○○○○</sub>
+<sub>CHAPTER 4 OF 13 · TOOLBOX</sub>
 
 # 4. Tools and why
 
-> **In this chapter you will learn** every tool we use, why we chose it, and where its config lives.
+> [!NOTE]
+> **In short**
+> - Each tool has one clear job.
+> - Config for every tool lives in git.
+> - We chose simple, on-prem friendly tools over heavy ones.
 
 | Tool | What it does | Why we chose it | Runs on | Config lives in |
 |---|---|---|---|---|
@@ -29,7 +33,9 @@
 | **k6** | Load testing | Scripts in JS, runs in a container | from Jenkins | `k6/stress.js` |
 | **Liveflow** | Delivery dashboard + prod gate | Our own tool, one screen for everything | separate server | separate repo |
 
-## What we did NOT choose (and why)
+<details>
+<summary><b>What we did NOT choose</b></summary>
+
 | Alternative | Why not |
 |---|---|
 | GitHub Actions | Needs self-hosted runners anyway on-prem; Jenkins is what Liveflow integrates with. |
@@ -39,12 +45,7 @@
 | Ceph / Rook | Too heavy for a small cluster; Longhorn is simpler. |
 | ELK | Heavy on RAM; Loki is enough for us. |
 
-
-> [!TIP]
-> **Remember from this chapter**
-> - Each tool has one clear job.
-> - Config for every tool lives in git.
-> - We chose simple, on-prem friendly tools over heavy ones.
+</details>
 
 ---
 

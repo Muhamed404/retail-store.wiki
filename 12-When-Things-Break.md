@@ -1,8 +1,12 @@
-<sub>ACT 4 · RUN IT &nbsp;·&nbsp; CHAPTER 12 OF 13 &nbsp; ●●●●●●●●●●●●○</sub>
+<sub>CHAPTER 12 OF 13 · RUN IT</sub>
 
 # 12. When things break
 
-> **In this chapter you will learn** how to find where something failed and how to fix or roll back.
+> [!NOTE]
+> **In short**
+> - A failed build never deploys anything.
+> - Staging keeps old pods serving if new ones fail.
+> - Prod rollback is one click + the gate.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/when-things-break-dark.svg">
@@ -40,16 +44,13 @@ Dockerfile → compose entry → Jenkinsfiles service list → Helm chart → va
 ## Rebuild a cluster
 `ansible-playbook playbooks/k8s-cluster.yml --limit k8s_<env>` → install platform → **restore Sealed Secrets key** → apply `argocd/root-app.yaml`.
 
-## Incident log
+<details>
+<summary><b>Incident log</b></summary>
+
 | Date | What | Cause | Fix |
 |---|---|---|---|
 
-
-> [!TIP]
-> **Remember from this chapter**
-> - A failed build never deploys anything.
-> - Staging keeps old pods serving if new ones fail.
-> - Prod rollback is one click + the gate.
+</details>
 
 ---
 

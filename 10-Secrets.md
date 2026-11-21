@@ -1,8 +1,12 @@
-<sub>ACT 4 · RUN IT &nbsp;·&nbsp; CHAPTER 10 OF 13 &nbsp; ●●●●●●●●●●○○○</sub>
+<sub>CHAPTER 10 OF 13 · RUN IT</sub>
 
 # 10. Secrets
 
-> **In this chapter you will learn** where every kind of secret lives and how to add one safely.
+> [!NOTE]
+> **In short**
+> - Both repos are public — no plain secret ever goes in git.
+> - Sealed Secrets for Kubernetes, ansible-vault for servers, Jenkins for CI.
+> - Back up the controller key outside git.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/secrets-dark.svg">
@@ -35,11 +39,6 @@ Each cluster has its **own key** → seal separately for stg and prod.
 `.gitignore` already blocks `.env*`, `*.key`, `kubeconfig`, `k8s/**/secret.yaml`.
 
 
-> [!TIP]
-> **Remember from this chapter**
-> - Both repos are public — no plain secret ever goes in git.
-> - Sealed Secrets for Kubernetes, ansible-vault for servers, Jenkins for CI.
-> - Back up the controller key outside git.
 
 ---
 

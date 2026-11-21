@@ -1,8 +1,12 @@
-<sub>ACT 1 · UNDERSTAND &nbsp;·&nbsp; CHAPTER 2 OF 13 &nbsp; ●●○○○○○○○○○○○</sub>
+<sub>CHAPTER 2 OF 13 · UNDERSTAND</sub>
 
 # 2. The application
 
-> **In this chapter you will learn** the 5 services, what each one talks to, and where their health and metrics live.
+> [!NOTE]
+> **In short**
+> - ui is the only entry point; it calls the other four.
+> - Each service owns its database.
+> - All listen on 8080 and expose health + metrics.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/application-dark.svg">
@@ -17,7 +21,9 @@
 | orders | Java 21 Spring | 8080 | `/actuator/health` | `/actuator/prometheus` | Postgres, RabbitMQ |
 | checkout | NestJS | 8080 | `/health` | `/metrics` | Redis, orders |
 
-## Main environment variables
+<details>
+<summary><b>Main environment variables</b></summary>
+
 | Service | Variable | Example |
 |---|---|---|
 | ui | `RETAIL_UI_ENDPOINTS_CATALOG` / `_CARTS` / `_ORDERS` / `_CHECKOUT` | `http://catalog:8080` |
@@ -32,12 +38,7 @@
 
 Every service also has an in-memory mode (`*_PROVIDER=in-memory`) – handy for testing an image alone.
 
-
-> [!TIP]
-> **Remember from this chapter**
-> - ui is the only entry point; it calls the other four.
-> - Each service owns its database.
-> - All listen on 8080 and expose health + metrics.
+</details>
 
 ---
 

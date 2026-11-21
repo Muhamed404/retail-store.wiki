@@ -1,4 +1,4 @@
-<sub>PROJECT PLAN · PHASE 7 OF 7 · 30 Jan – 5 Feb</sub>
+<sub>PROJECT PLAN · PHASE 7 OF 8 · 30 Jan – 5 Feb</sub>
 
 # Phase 7 · Load test & demo
 
@@ -41,5 +41,5 @@ Load testing, autoscaling, operational docs, presenting technical work.
 
 ---
 
-| [[← Phase 6|Phase-6-Production]] | [[The plan|The-Plan]] | [[Back to the plan →|The-Plan]] |
+| [[← Phase 6|Phase-6-Production]] | [[The plan|The-Plan]] | [[Phase 8 (optional) →|Phase-8-Hardening]] |
 |:---|:---:|---:|

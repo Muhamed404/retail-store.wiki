@@ -1,4 +1,4 @@
-<sub>PROJECT PLAN · PHASE 6 OF 7 · 16 – 29 Jan</sub>
+<sub>PROJECT PLAN · PHASE 6 OF 8 · 16 – 29 Jan</sub>
 
 # Phase 6 · Production
 

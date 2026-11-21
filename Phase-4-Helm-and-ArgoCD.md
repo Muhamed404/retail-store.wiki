@@ -1,4 +1,4 @@
-<sub>PROJECT PLAN · PHASE 4 OF 7 · 2 – 15 Jan</sub>
+<sub>PROJECT PLAN · PHASE 4 OF 8 · 2 – 15 Jan</sub>
 
 # Phase 4 · Helm & ArgoCD
 

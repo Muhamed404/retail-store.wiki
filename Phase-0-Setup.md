@@ -1,4 +1,4 @@
-<sub>PROJECT PLAN · PHASE 0 OF 7 · 23 – 27 Nov</sub>
+<sub>PROJECT PLAN · PHASE 0 OF 8 · 23 – 27 Nov</sub>
 
 # Phase 0 · Setup
 

@@ -1,4 +1,4 @@
-<sub>PROJECT PLAN · PHASE 2 OF 7 · 30 Nov – 18 Dec</sub>
+<sub>PROJECT PLAN · PHASE 2 OF 8 · 30 Nov – 18 Dec</sub>
 
 # Phase 2 · Servers & CI
 

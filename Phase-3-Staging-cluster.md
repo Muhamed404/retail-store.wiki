@@ -1,4 +1,4 @@
-<sub>PROJECT PLAN · PHASE 3 OF 7 · 14 Dec – 1 Jan</sub>
+<sub>PROJECT PLAN · PHASE 3 OF 8 · 14 Dec – 1 Jan</sub>
 
 # Phase 3 · Staging cluster
 

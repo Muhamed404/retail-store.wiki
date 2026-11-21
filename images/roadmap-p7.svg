@@ -1,37 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 540" width="1240" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
-<rect x=".5" y=".5" width="1239" height="539" rx="16" fill="#ffffff" stroke="#d0d7de"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 592" width="1240" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<rect x=".5" y=".5" width="1239" height="591" rx="16" fill="#ffffff" stroke="#d0d7de"/>
 <text x="32" y="40" font-size="19" font-weight="700" fill="#1f2328">Where Phase 7 sits in the plan</text>
-<text x="32" y="60" font-size="13" fill="#59636e">11 weeks. Overlapping bars run at the same time.</text>
+<text x="32" y="60" font-size="13" fill="#59636e">11 weeks + 3 optional. Overlapping bars run at the same time.</text>
 <text x="300" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">23 Nov</text>
-<line x1="300" y1="100" x2="300" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="372" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">30 Nov</text>
-<line x1="372" y1="100" x2="372" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="444" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">07 Dec</text>
-<line x1="444" y1="100" x2="444" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="516" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">14 Dec</text>
-<line x1="516" y1="100" x2="516" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="588" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">21 Dec</text>
-<line x1="588" y1="100" x2="588" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="660" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">28 Dec</text>
-<line x1="660" y1="100" x2="660" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="732" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">04 Jan</text>
-<line x1="732" y1="100" x2="732" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="804" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">11 Jan</text>
-<line x1="804" y1="100" x2="804" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="876" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">18 Jan</text>
-<line x1="876" y1="100" x2="876" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="948" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">25 Jan</text>
-<line x1="948" y1="100" x2="948" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="1020" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">01 Feb</text>
-<line x1="1020" y1="100" x2="1020" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<text x="1092" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">08 Feb</text>
-<line x1="1092" y1="100" x2="1092" y2="530" stroke="#d0d7de" stroke-dasharray="2 4"/>
-<g opacity="0.28"><text x="32" y="130" font-size="14" font-weight="650" fill="#1f2328">Phase 0 · Setup</text><text x="32" y="147" font-size="12" fill="#59636e">everyone</text><rect x="300.0" y="116" width="51.428571428571445" height="30" rx="8" fill="#8250df"/><text x="361.42857142857144" y="136" font-size="12" font-weight="600" fill="#59636e">23 Nov – 27 Nov</text></g>
-<g opacity="0.28"><text x="32" y="182" font-size="14" font-weight="650" fill="#1f2328">Phase 1 · Containers</text><text x="32" y="199" font-size="12" fill="#59636e">App &amp; CI</text><rect x="310.2857142857143" y="168" width="113.14285714285711" height="30" rx="8" fill="#1a7f37"/><text x="433.4285714285714" y="188" font-size="12" font-weight="600" fill="#59636e">24 Nov – 04 Dec</text></g>
-<g opacity="0.28"><text x="32" y="234" font-size="14" font-weight="650" fill="#1f2328">Phase 2 · Servers &amp; CI</text><text x="32" y="251" font-size="12" fill="#59636e">Infra + App &amp; CI</text><rect x="372.0" y="220" width="195.42857142857144" height="30" rx="8" fill="#1a7f37"/><text x="577.4285714285714" y="240" font-size="12" font-weight="600" fill="#59636e">30 Nov – 18 Dec</text></g>
-<g opacity="0.28"><text x="32" y="286" font-size="14" font-weight="650" fill="#1f2328">Phase 3 · Staging cluster</text><text x="32" y="303" font-size="12" fill="#59636e">Infra → GitOps</text><rect x="516.0" y="272" width="195.42857142857144" height="30" rx="8" fill="#0969da"/><text x="721.4285714285714" y="292" font-size="12" font-weight="600" fill="#59636e">14 Dec – 01 Jan</text></g>
-<g opacity="0.28"><text x="32" y="338" font-size="14" font-weight="650" fill="#1f2328">Phase 4 · Helm &amp; ArgoCD</text><text x="32" y="355" font-size="12" fill="#59636e">GitOps + App &amp; CI</text><rect x="711.4285714285714" y="324" width="144.0" height="30" rx="8" fill="#0969da"/><text x="865.4285714285714" y="344" font-size="12" font-weight="600" fill="#59636e">02 Jan – 15 Jan</text></g>
-<g opacity="0.28"><text x="32" y="390" font-size="14" font-weight="650" fill="#1f2328">Phase 5 · Monitoring</text><text x="32" y="407" font-size="12" fill="#59636e">GitOps &amp; Monitoring</text><rect x="711.4285714285714" y="376" width="144.0" height="30" rx="8" fill="#0969da"/><text x="865.4285714285714" y="396" font-size="12" font-weight="600" fill="#59636e">02 Jan – 15 Jan</text></g>
-<g opacity="0.28"><text x="32" y="442" font-size="14" font-weight="650" fill="#1f2328">Phase 6 · Production</text><text x="32" y="459" font-size="12" fill="#59636e">all tracks</text><rect x="855.4285714285714" y="428" width="144.0" height="30" rx="8" fill="#cf222e"/><text x="1009.4285714285714" y="448" font-size="12" font-weight="600" fill="#59636e">16 Jan – 29 Jan</text></g>
-<g opacity="1"><text x="32" y="494" font-size="14" font-weight="650" fill="#1f2328">Phase 7 · Load test &amp; demo</text><text x="32" y="511" font-size="12" fill="#59636e">everyone</text><rect x="999.4285714285714" y="480" width="71.99999999999989" height="30" rx="8" fill="#9a6700"/><text x="1081.4285714285713" y="500" font-size="12" font-weight="600" fill="#59636e">30 Jan – 05 Feb</text></g>
+<line x1="300" y1="100" x2="300" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="358" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">30 Nov</text>
+<line x1="358" y1="100" x2="358" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="416" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">07 Dec</text>
+<line x1="416" y1="100" x2="416" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="474" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">14 Dec</text>
+<line x1="474" y1="100" x2="474" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="532" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">21 Dec</text>
+<line x1="532" y1="100" x2="532" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="590" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">28 Dec</text>
+<line x1="590" y1="100" x2="590" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="648" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">04 Jan</text>
+<line x1="648" y1="100" x2="648" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="706" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">11 Jan</text>
+<line x1="706" y1="100" x2="706" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="764" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">18 Jan</text>
+<line x1="764" y1="100" x2="764" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="822" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">25 Jan</text>
+<line x1="822" y1="100" x2="822" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="880" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">01 Feb</text>
+<line x1="880" y1="100" x2="880" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="938" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">08 Feb</text>
+<line x1="938" y1="100" x2="938" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="996" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">15 Feb</text>
+<line x1="996" y1="100" x2="996" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="1054" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">22 Feb</text>
+<line x1="1054" y1="100" x2="1054" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<text x="1112" y="86" text-anchor="start" font-size="11" font-weight="600" fill="#818b98">01 Mar</text>
+<line x1="1112" y1="100" x2="1112" y2="582" stroke="#d0d7de" stroke-dasharray="2 4"/>
+<g opacity="0.28"><text x="32" y="130" font-size="14" font-weight="650" fill="#1f2328">Phase 0 · Setup</text><text x="32" y="147" font-size="12" fill="#59636e">everyone</text><rect x="300.0" y="116" width="41.428571428571445" height="30" rx="8" fill="#8250df"/><text x="351.42857142857144" y="136" font-size="12" font-weight="600" fill="#59636e">23 Nov – 27 Nov</text></g>
+<g opacity="0.28"><text x="32" y="182" font-size="14" font-weight="650" fill="#1f2328">Phase 1 · Containers</text><text x="32" y="199" font-size="12" fill="#59636e">App &amp; CI</text><rect x="308.2857142857143" y="168" width="91.14285714285711" height="30" rx="8" fill="#1a7f37"/><text x="409.4285714285714" y="188" font-size="12" font-weight="600" fill="#59636e">24 Nov – 04 Dec</text></g>
+<g opacity="0.28"><text x="32" y="234" font-size="14" font-weight="650" fill="#1f2328">Phase 2 · Servers &amp; CI</text><text x="32" y="251" font-size="12" fill="#59636e">Infra + App &amp; CI</text><rect x="358.0" y="220" width="157.42857142857144" height="30" rx="8" fill="#1a7f37"/><text x="525.4285714285714" y="240" font-size="12" font-weight="600" fill="#59636e">30 Nov – 18 Dec</text></g>
+<g opacity="0.28"><text x="32" y="286" font-size="14" font-weight="650" fill="#1f2328">Phase 3 · Staging cluster</text><text x="32" y="303" font-size="12" fill="#59636e">Infra → GitOps</text><rect x="474.0" y="272" width="157.42857142857144" height="30" rx="8" fill="#0969da"/><text x="641.4285714285714" y="292" font-size="12" font-weight="600" fill="#59636e">14 Dec – 01 Jan</text></g>
+<g opacity="0.28"><text x="32" y="338" font-size="14" font-weight="650" fill="#1f2328">Phase 4 · Helm &amp; ArgoCD</text><text x="32" y="355" font-size="12" fill="#59636e">GitOps + App &amp; CI</text><rect x="631.4285714285714" y="324" width="116.0" height="30" rx="8" fill="#0969da"/><text x="757.4285714285714" y="344" font-size="12" font-weight="600" fill="#59636e">02 Jan – 15 Jan</text></g>
+<g opacity="0.28"><text x="32" y="390" font-size="14" font-weight="650" fill="#1f2328">Phase 5 · Monitoring</text><text x="32" y="407" font-size="12" fill="#59636e">GitOps &amp; Monitoring</text><rect x="631.4285714285714" y="376" width="116.0" height="30" rx="8" fill="#0969da"/><text x="757.4285714285714" y="396" font-size="12" font-weight="600" fill="#59636e">02 Jan – 15 Jan</text></g>
+<g opacity="0.28"><text x="32" y="442" font-size="14" font-weight="650" fill="#1f2328">Phase 6 · Production</text><text x="32" y="459" font-size="12" fill="#59636e">all tracks</text><rect x="747.4285714285714" y="428" width="116.0" height="30" rx="8" fill="#cf222e"/><text x="873.4285714285714" y="448" font-size="12" font-weight="600" fill="#59636e">16 Jan – 29 Jan</text></g>
+<g opacity="1"><text x="32" y="494" font-size="14" font-weight="650" fill="#1f2328">Phase 7 · Load test &amp; demo</text><text x="32" y="511" font-size="12" fill="#59636e">everyone</text><rect x="863.4285714285714" y="480" width="58.0" height="30" rx="8" fill="#9a6700"/><text x="931.4285714285714" y="500" font-size="12" font-weight="600" fill="#59636e">30 Jan – 05 Feb</text></g>
+<g opacity="0.28"><text x="32" y="546" font-size="14" font-weight="650" fill="#1f2328">Phase 8 · Hardening (optional)</text><text x="32" y="563" font-size="12" fill="#59636e">all tracks</text><rect x="921.4285714285714" y="532" width="173.9999999999999" height="30" rx="8" fill="#8250df"/><text x="1105.4285714285713" y="552" font-size="12" font-weight="600" fill="#59636e">06 Feb – 26 Feb</text></g>
 </svg>

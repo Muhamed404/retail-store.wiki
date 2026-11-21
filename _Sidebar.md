@@ -36,6 +36,7 @@
 - [[Phase 5 · Monitoring|Phase-5-Monitoring]]
 - [[Phase 6 · Production|Phase-6-Production]]
 - [[Phase 7 · Load test & demo|Phase-7-Load-test-and-demo]]
+- [[Phase 8 · Hardening (optional)|Phase-8-Hardening]]
 
 **Reference**
 - [[Team and Tasks|Team-and-Tasks]]

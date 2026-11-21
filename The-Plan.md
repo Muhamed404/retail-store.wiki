@@ -1,6 +1,6 @@
 # The plan
 
-**8 phases, 41 tasks, 11 weeks** — from empty servers to a production platform with a live demo.
+**8 phases, 41 tasks, 11 weeks** — plus an optional **Phase 8 (10 tasks, 3 weeks)** — from empty servers to a production platform with a live demo.
 Each phase ends with something you can **show working**.
 
 <picture>
@@ -19,6 +19,7 @@ Each phase ends with something you can **show working**.
 | [[5 · Monitoring|Phase-5-Monitoring]] | 2 – 15 Jan | We can see traffic, errors, latency and logs — and get told when something breaks. | 5 |
 | [[6 · Production|Phase-6-Production]] | 16 – 29 Jan | Production exists, is backed up, and only changes through the Liveflow gate. | 5 |
 | [[7 · Load test & demo|Phase-7-Load-test-and-demo]] | 30 Jan – 5 Feb | Prove the system holds up under load, and tell the story end to end. | 5 |
+| [[8 · Hardening (optional)|Phase-8-Hardening]] | 6 – 26 Feb | A secure, resilient platform — proven by breaking it on purpose. | 10 |
 
 ## The three tracks
 | Track | Does | Busiest in |

@@ -21,5 +21,6 @@ Tasks: [Issues](https://github.com/Muhamed404/retail-store/issues) · [Milestone
 | 5 Monitoring | 15 Jan | C |
 | 6 Production | 29 Jan | B + C + A |
 | 7 Load test & demo | 5 Feb | all |
+| 8 Hardening (optional) | 26 Feb | all |
 
 Phases 1 and 2 overlap: track B builds servers while A writes Dockerfiles.

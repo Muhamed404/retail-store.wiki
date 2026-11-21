@@ -27,8 +27,9 @@
 | *(optional)* `prod-wk-02` | 2nd prod worker – real HA + Longhorn replica 2 | 4 | 8 GB | 40 + 80 GB | Ubuntu 24.04 | `192.168.64.32` 🟡 | |
 | `liveflow-01` | Liveflow dashboard (can share ci-01) | 2 | 2 GB | 20 GB | Ubuntu 24.04 | `192.168.64.40` 🟡 | |
 | `dns-01` | DNS server (BIND9) for `retail.internal` | 1 | 1 GB | 10 GB | Ubuntu 24.04 | `192.168.64.53` 🟡 | |
+| `vpn-01` | Tailscale subnet router: remote access for the team | 1 | 512 MB | 8 GB | Ubuntu 24.04 | `192.168.64.54` 🟡 | |
 
-**Total minimum:** ~21 vCPU, ~41 GB RAM, ~610 GB disk.
+**Total minimum (all VMs):** ~22 vCPU, ~42 GB RAM, ~620 GB disk — this is what the ESXi host `esxi-01` (`192.168.64.5`) must hold, plus ~10% for ESXi itself.
 **Low on resources?** Use **k3s single-node** per cluster (`stg-01`, `prod-01`, 4 vCPU / 8 GB each) – write the decision in the table.
 
 ## Network

@@ -12,7 +12,9 @@
 
 | Machine | What it does |
 |---|---|
+| **esxi-01** | the physical server: every machine below is a VM on it |
 | **dns-01** | turns names (`harbor.retail.internal`) into IP addresses for everyone |
+| **vpn-01** | lets the team reach the lab from anywhere (Tailscale) |
 | **ci-01** | builds and stores the packages (Jenkins + Harbor) |
 | **dev-01** | runs the shop for developers |
 | **cluster-stg** | runs the shop like production, for testing |

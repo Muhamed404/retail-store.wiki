@@ -19,7 +19,8 @@ Legend: ✅ **decided** · 🟡 **DECIDE** — a proposed value, confirmed in Ph
 | Gateway | `192.168.64.1` | 🟡 |
 | DNS server | `192.168.64.53` (`dns-01`, BIND9) | ✅ our own, answers for `retail.internal` ([#53](https://github.com/Muhamed404/retail-store/issues/53)) |
 | DNS forwarder | `192.168.64.1` (the router) | 🟡 everything that is not `retail.internal` |
-| DHCP range | must **not** include `.10–.99` or `.200–.229` | 🟡 reserve those for us |
+| DHCP range | must **not** include `.2–.99` or `.200–.229` | 🟡 reserve those for us |
+| Modem | normal DSL modem, LAN set to `192.168.64.0/24` | 🟡 change it if it is `192.168.1.0/24` (clashes with home networks over Tailscale) |
 | MetalLB pool — staging | `192.168.64.200 – 192.168.64.209` | 🟡 |
 | MetalLB pool — prod | `192.168.64.210 – 192.168.64.219` | 🟡 |
 | Pod CIDR (both clusters) | `10.244.0.0/16` | ✅ |
@@ -33,7 +34,9 @@ Legend: ✅ **decided** · 🟡 **DECIDE** — a proposed value, confirmed in Ph
 
 | Hostname | IP | Role | OS |
 |---|---|---|---|
+| `esxi-01` | `192.168.64.5` | **VMware ESXi host — every VM below runs on it** | ESXi |
 | `dns-01` | `192.168.64.53` | DNS server (BIND9) for `retail.internal` | Ubuntu 24.04 LTS |
+| `vpn-01` | `192.168.64.54` | Tailscale subnet router (remote access) | Ubuntu 24.04 LTS |
 | `dev-01` | `192.168.64.10` | Compose stack + Prometheus/cAdvisor | Ubuntu 24.04 LTS |
 | `ci-01` | `192.168.64.11` | Jenkins + Harbor | Ubuntu 24.04 LTS |
 | `stg-cp-01` | `192.168.64.20` | cluster-stg control plane | Ubuntu 24.04 LTS |
@@ -170,6 +173,7 @@ Phase 8 (#38) tunes these from real load; the result is written back here.
 | `orders-db-credentials` | `username`, `password` |
 | `rabbitmq-credentials` | `username`, `password` |
 | `harbor-pull` | docker registry secret (type `kubernetes.io/dockerconfigjson`) |
+| Ansible vault: `tailscale_authkey` | Tailscale auth key for `vpn-01` (tag `tag:lab-router`) |
 
 Not secrets (go in a ConfigMap): `AWS_ACCESS_KEY_ID=dummy`, `AWS_SECRET_ACCESS_KEY=dummy` for cart ([why](https://github.com/Muhamed404/retail-store/blob/main/src/cart/README.md)).
 In git they exist only as **SealedSecrets**. Server secrets live in `ansible/group_vars/vault.yml` (ansible-vault).
@@ -194,6 +198,7 @@ In git they exist only as **SealedSecrets**. Server secrets live in `ansible/gro
 | Kubernetes | ServiceAccount `liveflow` in `retail-store` | Liveflow reads (read-only) |
 | GitHub | bot token (`github-bot`) | Jenkins pushes tags to gitops |
 | Harbor | robot account `robot$retail-store+jenkins` | push / pull |
+| Tailscale | one account per team member, in `group:devops` | remote access |
 
 ## 12. Monitoring ✅
 
@@ -213,3 +218,17 @@ In git they exist only as **SealedSecrets**. Server secrets live in `ansible/gro
 | Deployments (staging, prod) | `ui, catalog, cart, orders, checkout` (ui first = main service) |
 | Integration ids | `github` · `jenkins` · `argocd` · `prom-dev` · `prom-stg` · `prom-prod` · `loki-stg` · `loki-prod` · `grafana-stg` · `grafana-prod` |
 | Full settings | [Liveflow guide · retail-store example](https://github.com/Muhamed404/liveflow/wiki/Example-Retail-Store) |
+
+## 14. Remote access — Tailscale ✅
+
+| Constant | Value |
+|---|---|
+| Subnet router | `vpn-01` (`192.168.64.54`), tag `tag:lab-router`, key expiry **disabled** |
+| Advertised route | `192.168.64.0/24` (auto-approved for `tag:lab-router`) |
+| Who can reach the lab | `group:devops` (the three team members) |
+| Split DNS | `retail.internal` → `192.168.64.53` (`dns-01`) |
+| ACL in git | `retail-store-gitops/tailscale/policy.hujson` |
+| Ports opened on the DSL modem | **none** |
+| Linux laptops | `sudo tailscale up --accept-routes` (others accept routes by default) |
+
+Setup: [#54](https://github.com/Muhamed404/retail-store/issues/54).

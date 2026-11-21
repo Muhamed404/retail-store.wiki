@@ -16,10 +16,10 @@
 > Each section must be tested by someone who didn't write it (issue #40). Fill in the details as we build.
 
 ## Deploy
-- dev: merge to `dev`. stg: merge to `staging`. prod: Jenkins `retail-store-prod` `ACTION=release VERSION=<sha>` → Liveflow gate → Sync.
+- dev: merge to `dev`. stg: merge to `staging`. prod: Liveflow → **Releases → New release** `vX.Y.Z` → Jenkins re-tags the staging image as `vX.Y.Z` → gate → **Sync**.
 
 ## Rollback prod
-1. Liveflow → Releases → Roll back, **or** Jenkins prod `ACTION=rollback`.
+1. Liveflow → Releases → **Roll back** next to the older version (Jenkins runs `ACTION=rollback VERSION=<older vX.Y.Z>`, no rebuild).
 2. Open the gate and sync.
 3. Check Grafana error rate is back to normal.
 

@@ -20,7 +20,7 @@
 |---|---|
 | `dev` | Jenkins builds, checks and starts it on dev-01 |
 | `staging` | Jenkins writes the new version into git. ArgoCD sees it and updates the staging cluster |
-| `main` (prod) | Jenkins writes the version into git. ArgoCD **waits**. A person presses the button in Liveflow |
+| `main` (prod) | nothing yet. Someone creates a release `vX.Y.Z` in Liveflow: Jenkins gives the image tested on staging that version name and writes it into git. ArgoCD **waits**. A person presses the button in Liveflow |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/gitops-dark.svg">

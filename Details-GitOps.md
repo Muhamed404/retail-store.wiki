@@ -38,7 +38,8 @@ helm/
 4. prod: shows **OutOfSync**. Liveflow shows the gate; an operator types `prod` and syncs.
 
 ## Rollback
-- Revert the tag commit in the gitops repo (or Jenkins prod `ACTION=rollback`), or roll back from Liveflow Releases.
+- Prod: Liveflow → Releases → **Roll back** (Jenkins writes the older `vX.Y.Z` into `values-prod.yaml`) → gate → Sync.
+- Staging: revert the tag commit in the gitops repo; ArgoCD syncs it by itself.
 
 ## Rules
 - Don't edit resources in the cluster by hand – ArgoCD (selfHeal) will undo it on stg.

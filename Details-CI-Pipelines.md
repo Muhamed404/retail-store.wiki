@@ -19,7 +19,7 @@ All Jenkinsfiles are in `retail-store/jenkins/`.
 |---|---|---|---|---|
 | retail-store-dev | `Jenkinsfile.dev` | push to `dev` (webhook) | – | images in Harbor, running on dev-01 |
 | retail-store-staging | `Jenkinsfile.staging` | push to `staging` | – | tag committed to `values-stg.yaml` → ArgoCD deploys |
-| retail-store-prod | `Jenkinsfile.prod` | **manual only** | `VERSION`, `ACTION` = release / rollback | tag committed to `values-prod.yaml` → waits at gate |
+| retail-store-prod | `Jenkinsfile.prod` | **Liveflow only** (no webhook) | `VERSION` (`vX.Y.Z`), `ACTION` = release / rollback | staging image re-tagged as `vX.Y.Z`, committed to `values-prod.yaml` → waits at gate |
 | retail-store-k6 | `Jenkinsfile.k6` | manual / Liveflow | `TARGET_URL`, `VUS`, `DURATION` | load test report |
 
 ## Dev pipeline stages
@@ -34,8 +34,14 @@ All Jenkinsfiles are in `retail-store/jenkins/`.
 Build → Scan → Push → **Bump tag** (clone gitops repo, `yq -i '.<svc>.image.tag="<sha>"' values-stg.yaml`, commit, push) → optional wait for ArgoCD healthy.
 
 ## Prod pipeline
-- `release`: verify images with `VERSION` exist in Harbor → write to `values-prod.yaml` → commit.
-- `rollback`: write the previous tag (from gitops git history) → commit.
+Started by Liveflow (Releases page), never by a webhook. Liveflow first creates the GitHub tag `vX.Y.Z`, then runs the job with `VERSION=vX.Y.Z`. Full steps: issue [#34](https://github.com/Muhamed404/retail-store/issues/34).
+
+- `release` — **promote what passed staging, nothing is rebuilt:**
+  1. read each service's sha from `values-stg.yaml`,
+  2. re-tag the same image in Harbor: `crane tag harbor.<domain>/retail-store/<svc>:<sha> vX.Y.Z`,
+  3. write `vX.Y.Z` into `values-prod.yaml` → commit `prod: release vX.Y.Z`.
+- `rollback` — `VERSION` is an **older** `vX.Y.Z` that already exists: check it is in Harbor → write it into `values-prod.yaml` → commit. No build, no re-tag.
+- The job sets `currentBuild.description = "image=…/ui:vX.Y.Z"` so Liveflow knows the version.
 - Jenkins **does not sync** prod. The gate is in Liveflow.
 
 <details>
@@ -50,8 +56,14 @@ Build → Scan → Push → **Bump tag** (clone gitops repo, `yq -i '.<svc>.imag
 </details>
 
 ## Image tags
-- Always the **short git sha** (`a1b2c3d`). Never `latest` in stg/prod.
-- The same image moves dev → stg → prod. We never rebuild for prod.
+| Where | Tag | Example |
+|---|---|---|
+| dev, staging | the **short git sha** | `a1b2c3d` |
+| prod | a **version name** for the same image | `v1.2.0` (same digest as `a1b2c3d`) |
+
+- The same image moves dev → stg → prod. We **never rebuild** for prod: `vX.Y.Z` is only a second name for the image that passed staging.
+- Liveflow shows a release as **Live** when the running tag equals the GitHub tag — that is why prod uses `vX.Y.Z`.
+- Never `latest` in stg/prod.
 
 
 

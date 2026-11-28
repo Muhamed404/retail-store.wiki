@@ -15,14 +15,14 @@ Legend: ✅ **decided** · 🟡 **DECIDE** — a proposed value, confirmed in Ph
 | Constant | Value | Status |
 |---|---|---|
 | Internal domain | `retail.internal` | 🟡 `.internal` is reserved for private networks, it never clashes with a real domain |
-| LAN subnet | `192.168.64.0/24` | 🟡 confirm with the network owner |
-| Gateway | `192.168.64.1` | 🟡 |
-| DNS server | `192.168.64.53` (`dns-01`, BIND9) | ✅ our own, answers for `retail.internal` ([#53](https://github.com/Muhamed404/retail-store/issues/53)) |
-| DNS forwarder | `192.168.64.1` (the router) | 🟡 everything that is not `retail.internal` |
-| DHCP range | must **not** include `.2–.99` or `.200–.229` | 🟡 reserve those for us |
-| Modem | normal DSL modem, LAN set to `192.168.64.0/24` | 🟡 change it if it is `192.168.1.0/24` (clashes with home networks over Tailscale) |
-| MetalLB pool — staging | `192.168.64.200 – 192.168.64.209` | 🟡 |
-| MetalLB pool — prod | `192.168.64.210 – 192.168.64.219` | 🟡 |
+| LAN subnet | `192.168.2.0/24` | 🟡 confirm with the network owner |
+| Gateway | `192.168.2.1` | 🟡 |
+| DNS server | `192.168.2.53` (`dns-01`, BIND9) | ✅ our own, answers for `retail.internal` ([#53](https://github.com/Muhamed404/retail-store/issues/53)) |
+| DNS forwarder | `192.168.2.1` (the router) | 🟡 everything that is not `retail.internal` |
+| DHCP pool (set on the modem) | `192.168.2.100 – 192.168.2.199` | 🟡 modems default to `.2–.254`: shrink it, so nobody is given our static IPs (`.5–.54`) or the MetalLB ranges (`.200–.219`) |
+| Modem | normal DSL modem, LAN set to `192.168.2.0/24` | 🟡 `192.168.1.x` is the most common home subnet and would clash over Tailscale, so it is changed. `192.168.2.x` is rarer but some routers use it: if a team member's home network is also `192.168.2.0/24`, tell us before Phase 1 |
+| MetalLB pool — staging | `192.168.2.200 – 192.168.2.209` | 🟡 |
+| MetalLB pool — prod | `192.168.2.210 – 192.168.2.219` | 🟡 |
 | Pod CIDR (both clusters) | `10.244.0.0/16` | ✅ |
 | Service CIDR (both clusters) | `10.96.0.0/12` | ✅ |
 | Cluster DNS domain | `cluster.local` | ✅ |
@@ -34,19 +34,19 @@ Legend: ✅ **decided** · 🟡 **DECIDE** — a proposed value, confirmed in Ph
 
 | Hostname | IP | Role | OS |
 |---|---|---|---|
-| `esxi-01` | `192.168.64.5` | **VMware ESXi host — every VM below runs on it** | ESXi |
-| `dns-01` | `192.168.64.53` | DNS server (BIND9) for `retail.internal` | Ubuntu 24.04 LTS |
-| `vpn-01` | `192.168.64.54` | Tailscale subnet router (remote access) | Ubuntu 24.04 LTS |
-| `dev-01` | `192.168.64.10` | Compose stack + Prometheus/cAdvisor | Ubuntu 24.04 LTS |
-| `ci-01` | `192.168.64.11` | Jenkins + Harbor | Ubuntu 24.04 LTS |
-| `stg-cp-01` | `192.168.64.20` | cluster-stg control plane | Ubuntu 24.04 LTS |
-| `stg-wk-01` | `192.168.64.21` | cluster-stg worker | Ubuntu 24.04 LTS |
-| `prod-cp-01` | `192.168.64.30` | cluster-prod control plane | Ubuntu 24.04 LTS |
-| `prod-wk-01` | `192.168.64.31` | cluster-prod worker | Ubuntu 24.04 LTS |
-| `prod-wk-02` *(optional)* | `192.168.64.32` | 2nd prod worker | Ubuntu 24.04 LTS |
-| `liveflow-01` | `192.168.64.40` | Liveflow | Ubuntu 24.04 LTS |
+| `esxi-01` | `192.168.2.5` | **VMware ESXi host — every VM below runs on it** | ESXi |
+| `dns-01` | `192.168.2.53` | DNS server (BIND9) for `retail.internal` | Ubuntu 24.04 LTS |
+| `vpn-01` | `192.168.2.54` | Tailscale subnet router (remote access) | Ubuntu 24.04 LTS |
+| `dev-01` | `192.168.2.10` | Compose stack + Prometheus/cAdvisor | Ubuntu 24.04 LTS |
+| `ci-01` | `192.168.2.11` | Jenkins + Harbor | Ubuntu 24.04 LTS |
+| `stg-cp-01` | `192.168.2.20` | cluster-stg control plane | Ubuntu 24.04 LTS |
+| `stg-wk-01` | `192.168.2.21` | cluster-stg worker | Ubuntu 24.04 LTS |
+| `prod-cp-01` | `192.168.2.30` | cluster-prod control plane | Ubuntu 24.04 LTS |
+| `prod-wk-01` | `192.168.2.31` | cluster-prod worker | Ubuntu 24.04 LTS |
+| `prod-wk-02` *(optional)* | `192.168.2.32` | 2nd prod worker | Ubuntu 24.04 LTS |
+| `liveflow-01` | `192.168.2.40` | Liveflow | Ubuntu 24.04 LTS |
 
-Rule ✅: **static IPs**, hostname = the name above, timezone **UTC**, resolver `192.168.64.53` + search domain `retail.internal` on every server. Sizes: [[Machines details|Details-Machines]].
+Rule ✅: **static IPs**, hostname = the name above, timezone **UTC**, resolver `192.168.2.53` + search domain `retail.internal` on every server. Sizes: [[Machines details|Details-Machines]].
 
 ## 3. DNS names ✅ (pattern) · 🟡 (domain)
 
@@ -56,9 +56,9 @@ Rule ✅: **static IPs**, hostname = the name above, timezone **UTC**, resolver 
 | `harbor.retail.internal` | `ci-01` |
 | `jenkins.retail.internal` | `ci-01` |
 | `shop.dev.retail.internal` | `dev-01` (port `8888`) |
-| `*.stg.retail.internal` | staging ingress IP (`192.168.64.200`) |
-| `shop.retail.internal` | prod ingress IP (`192.168.64.210`) — **the real shop** |
-| `*.prod.retail.internal` | prod ingress IP (`192.168.64.210`) — tools |
+| `*.stg.retail.internal` | staging ingress IP (`192.168.2.200`) |
+| `shop.retail.internal` | prod ingress IP (`192.168.2.210`) — **the real shop** |
+| `*.prod.retail.internal` | prod ingress IP (`192.168.2.210`) — tools |
 | `liveflow.retail.internal` | `liveflow-01` |
 
 Shop: `shop.stg.retail.internal` (staging) and `shop.retail.internal` (prod). Tools in each cluster: `argocd.stg…` (one ArgoCD for both), `grafana.<env>…`, `prometheus.<env>…`, `longhorn.<env>…` — `<env>` is `stg` or `prod`.
@@ -223,10 +223,10 @@ In git they exist only as **SealedSecrets**. Server secrets live in `ansible/gro
 
 | Constant | Value |
 |---|---|
-| Subnet router | `vpn-01` (`192.168.64.54`), tag `tag:lab-router`, key expiry **disabled** |
-| Advertised route | `192.168.64.0/24` (auto-approved for `tag:lab-router`) |
+| Subnet router | `vpn-01` (`192.168.2.54`), tag `tag:lab-router`, key expiry **disabled** |
+| Advertised route | `192.168.2.0/24` (auto-approved for `tag:lab-router`) |
 | Who can reach the lab | `group:devops` (the three team members) |
-| Split DNS | `retail.internal` → `192.168.64.53` (`dns-01`) |
+| Split DNS | `retail.internal` → `192.168.2.53` (`dns-01`) |
 | ACL in git | `retail-store-gitops/tailscale/policy.hujson` |
 | Ports opened on the DSL modem | **none** |
 | Linux laptops | `sudo tailscale up --accept-routes` (others accept routes by default) |

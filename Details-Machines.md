@@ -18,18 +18,18 @@
 ## Machines
 | Hostname | Role | vCPU | RAM | Disk | OS | IP | Actual (fill in) |
 |---|---|---|---|---|---|---|---|
-| `dev-01` | Dev server: Compose stack + Prometheus/cAdvisor | 4 | 8 GB | 60 GB | Ubuntu 24.04 | `192.168.64.10` 🟡 | |
-| `ci-01` | Jenkins + Harbor | 4 | 8 GB | 40 GB + **100 GB** data | Ubuntu 24.04 | `192.168.64.11` 🟡 | |
-| `stg-cp-01` | cluster-stg control plane | 2 | 4 GB | 40 GB | Ubuntu 24.04 | `192.168.64.20` 🟡 | |
-| `stg-wk-01` | cluster-stg worker (apps, DBs, monitoring) | 4 | 8 GB | 40 GB + **80 GB** Longhorn | Ubuntu 24.04 | `192.168.64.21` 🟡 | |
-| `prod-cp-01` | cluster-prod control plane | 2 | 4 GB | 40 GB | Ubuntu 24.04 | `192.168.64.30` 🟡 | |
-| `prod-wk-01` | cluster-prod worker | 4 | 8 GB | 40 GB + **80 GB** Longhorn | Ubuntu 24.04 | `192.168.64.31` 🟡 | |
-| *(optional)* `prod-wk-02` | 2nd prod worker – real HA + Longhorn replica 2 | 4 | 8 GB | 40 + 80 GB | Ubuntu 24.04 | `192.168.64.32` 🟡 | |
-| `liveflow-01` | Liveflow dashboard (can share ci-01) | 2 | 2 GB | 20 GB | Ubuntu 24.04 | `192.168.64.40` 🟡 | |
-| `dns-01` | DNS server (BIND9) for `retail.internal` | 1 | 1 GB | 10 GB | Ubuntu 24.04 | `192.168.64.53` 🟡 | |
-| `vpn-01` | Tailscale subnet router: remote access for the team | 1 | 512 MB | 8 GB | Ubuntu 24.04 | `192.168.64.54` 🟡 | |
+| `dev-01` | Dev server: Compose stack + Prometheus/cAdvisor | 4 | 8 GB | 60 GB | Ubuntu 24.04 | `192.168.2.10` 🟡 | |
+| `ci-01` | Jenkins + Harbor | 4 | 8 GB | 40 GB + **100 GB** data | Ubuntu 24.04 | `192.168.2.11` 🟡 | |
+| `stg-cp-01` | cluster-stg control plane | 2 | 4 GB | 40 GB | Ubuntu 24.04 | `192.168.2.20` 🟡 | |
+| `stg-wk-01` | cluster-stg worker (apps, DBs, monitoring) | 4 | 8 GB | 40 GB + **80 GB** Longhorn | Ubuntu 24.04 | `192.168.2.21` 🟡 | |
+| `prod-cp-01` | cluster-prod control plane | 2 | 4 GB | 40 GB | Ubuntu 24.04 | `192.168.2.30` 🟡 | |
+| `prod-wk-01` | cluster-prod worker | 4 | 8 GB | 40 GB + **80 GB** Longhorn | Ubuntu 24.04 | `192.168.2.31` 🟡 | |
+| *(optional)* `prod-wk-02` | 2nd prod worker – real HA + Longhorn replica 2 | 4 | 8 GB | 40 + 80 GB | Ubuntu 24.04 | `192.168.2.32` 🟡 | |
+| `liveflow-01` | Liveflow dashboard (can share ci-01) | 2 | 2 GB | 20 GB | Ubuntu 24.04 | `192.168.2.40` 🟡 | |
+| `dns-01` | DNS server (BIND9) for `retail.internal` | 1 | 1 GB | 10 GB | Ubuntu 24.04 | `192.168.2.53` 🟡 | |
+| `vpn-01` | Tailscale subnet router: remote access for the team | 1 | 512 MB | 8 GB | Ubuntu 24.04 | `192.168.2.54` 🟡 | |
 
-**Total minimum (all VMs):** ~22 vCPU, ~42 GB RAM, ~620 GB disk — this is what the ESXi host `esxi-01` (`192.168.64.5`) must hold, plus ~10% for ESXi itself.
+**Total minimum (all VMs):** ~22 vCPU, ~42 GB RAM, ~620 GB disk — this is what the ESXi host `esxi-01` (`192.168.2.5`) must hold, plus ~10% for ESXi itself.
 **Low on resources?** Use **k3s single-node** per cluster (`stg-01`, `prod-01`, 4 vCPU / 8 GB each) – write the decision in the table.
 
 ## Network
